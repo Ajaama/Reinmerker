@@ -1,4 +1,4 @@
-const V='reinmerker-96774366e8',A=["./", "index.html", "manifest.webmanifest", "ikon-180.png", "ikon-512.png", "merker.json", "snitt.json", "kart.json"];
+const V='reinmerker-9673e3ec7d',A=["./", "index.html", "manifest.webmanifest", "ikon-180.png", "ikon-512.png", "merker.json", "snitt.json", "kart.json"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('reinmerker-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
