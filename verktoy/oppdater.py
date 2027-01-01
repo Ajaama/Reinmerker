@@ -81,9 +81,9 @@ def sett_versjon(ROT=ROT):
     open(p, 'w').write(n)
 
 def kopier(mappe):
-    """Legger de samme dataene i appen på finnreinmerke.no (mappen app/ i det repoet). Navn og utseende der røres ikke."""
+    """Legger de samme dataene i appen på finnreinmerke.no (mappen app/ i det repoet). Navn, utseende og kart der røres ikke (kart.json der har Trollheimen som eget område)."""
     if not os.path.isfile(os.path.join(mappe, 'sw.js')): raise Stopp(f'{mappe} er ikke en app-mappe')
-    for f in ['merker.json', 'snitt.json', 'kart.json', 'endringer.json', 'sjekket.json']: shutil.copyfile(os.path.join(ROT, f), os.path.join(mappe, f))
+    for f in ['merker.json', 'snitt.json', 'endringer.json', 'sjekket.json']: shutil.copyfile(os.path.join(ROT, f), os.path.join(mappe, f))
     sett_versjon(mappe)
 
 def kjor(a):
