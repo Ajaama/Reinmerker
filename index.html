@@ -113,7 +113,7 @@ const ids=()=>st.d==='k16'?NY:st.d===''||st.d==='ingen'||st.d.startsWith('x')?nu
 const iDist=m=>st.d===''||(st.d==='ingen'?m.d==null:st.d.startsWith('x')?false:ids().includes(m.d));
 const iSnitt=(m,u)=>Object.keys(st.s).every(p=>p==u||m.s[p-1]===st.s[p]);
 function iTekst(){const t=fold(st.q).split(/[\s,;]+/).filter(Boolean);
- return m=>t.every(w=>/^\d+$/.test(w)?String(m.nr)===w||m.dn.includes(w):(SYN[w]||[w]).some(x=>m.f.includes(x)||(navn[m.id]&&navn[m.id].f.includes(x))))}
+ return m=>t.every(w=>/^\d+$/.test(w)?String(m.nr)===w||m.dn.includes(w)||(navn[m.id]?.andel||'').match(/\d+/g)?.includes(w):(SYN[w]||[w]).some(x=>m.f.includes(x)||(navn[m.id]&&navn[m.id].f.includes(x))))}
 function sok(){vis=24;const f=iTekst(),q=st.q.trim();treff=M.filter(m=>synlig(m)&&iFav(m)&&iDist(m)&&iSnitt(m)&&f(m));
  if(/^\d+$/.test(q))treff.sort((a,b)=>(b.nr==q)-(a.nr==q));tegn();former()}
 const bilde=m=>`<svg class="bilde" viewBox="-20 -10 4260 1520" role="img" aria-label="Tegning av merke ${E(m.nr)}. Venstre øre: ${E(m.v||'ikke beskrevet')}. Høyre øre: ${E(m.h||'ikke beskrevet')}."><path fill-rule="evenodd" d="${E(m.p)}"/></svg>`;
@@ -127,13 +127,16 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-mearka]'))retu
  if(ny)setTimeout(()=>{document.querySelectorAll('#liste [data-eier]').forEach(b=>{const m=M.find(m=>m.id===+b.dataset.eier);b.outerHTML=eierKnapp(m)})},300)});
 const stjerne=id=>{const p=!!navn[id]?.fav;return`<button type="button" class="e st" data-fav="${id}" aria-pressed="${p}" aria-label="Favoritt, merke ${E(M.find(m=>m.id===id)?.nr)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4L2.8 9.7l6.4-.8z"/></svg>Favoritt</button>`};
 let mt;function meld(t){$('mld').textContent=t;$('mld').hidden=false;if(dlg.open)dlg.append($('mld'));else document.body.append($('mld'));clearTimeout(mt);mt=setTimeout(()=>$('mld').hidden=true,5000)}
-// Ett dokument per merke: navn, notat og favoritt. Andre felt beholdes når ett endres.
+// Søketekst for det brukeren har skrevet. Siidaandel kan skrives med eller uten mellomrom (VJ53, VJ 53).
+const egenF=v=>fold([v.navn,v.andel,(v.andel||'').replace(/\s+/g,''),v.notat].filter(Boolean).join(' '));
+const eier=v=>[v?.navn,v?.andel&&'siidaandel '+v.andel].filter(Boolean).join(', ');
+// Ett dokument per merke: navn, siidaandel, notat og favoritt. Andre felt beholdes når ett endres.
 let lest=false;const ko={};
 function lagre(id,nytt){const jobb=async()=>{if(!lok&&!(db&&uid))throw Error('Kan ikke lagre her. Åpne siden mens du er innlogget i Claude, og prøv igjen.');if(!lok&&!lest)throw Error('Henter det du har lagret. Prøv igjen om litt.');
-  const g=navn[id]||{},v={navn:g.navn||'',notat:g.notat||'',fav:!!g.fav,...nytt},tom=!v.navn&&!v.notat&&!v.fav;
+  const g=navn[id]||{},v={navn:g.navn||'',andel:g.andel||'',notat:g.notat||'',fav:!!g.fav,...nytt},tom=!v.navn&&!v.andel&&!v.notat&&!v.fav;
   if(lok){const k={...navn};if(tom)delete k[id];else k[id]=v;localStorage.setItem(LS,JSON.stringify(k))}
   else{const d=db.collection('data/users/'+uid).doc(String(id));if(tom)await d.delete();else await d.set(v)}
-  if(tom)delete navn[id];else navn[id]={...v,f:fold(v.navn+' '+v.notat)};favTall()};
+  if(tom)delete navn[id];else navn[id]={...v,f:egenF(v)};favTall()};
  return ko[id]=(ko[id]||Promise.resolve()).catch(()=>{}).then(jobb)}
 function favTall(){const n=Object.values(navn).filter(x=>x.fav).length;$('bfav').textContent='Favoritter'+(n?` (${n})`:'');$('bfav').setAttribute('aria-pressed',!!st.fav)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-fav]');if(!b)return;const id=+b.dataset.fav;b.disabled=true;
@@ -142,42 +145,44 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fav]
 $('bfav').onclick=()=>{const p=!st.fav;st={q:'',d:'',s:{},fav:p};$('q').value='';velg('');if(p&&innerWidth<900)$('ant').scrollIntoView({block:'start'})};
 // --- dele navn som fil mellom telefoner (bare der navn lagres på enheten) ---
 const nd=$('ndlg'),flert=(n,a,b)=>n+' '+(n===1?a:b);
-const mine=()=>Object.entries(navn).filter(([,v])=>v.navn);
+const mine=()=>Object.entries(navn).filter(([,v])=>v.navn||v.andel);
 function skriv(ny){localStorage.setItem(LS,JSON.stringify(ny));navn=ny;favTall();sok();nAnt()}
 // Meldingen kan leses av folk og av appen. [id] trengs fordi merkenummer ikke er entydige.
 const URLEN=location.protocol==='file:'?'':new URL('./',location.href).href;
-const linje=(m,n)=>`Merke ${m.nr}: ${n.replace(/[\[\]\s]+/g,' ').trim()} [${m.id}]`;
+const ren=t=>String(t||'').replace(/[\[\]\s]+/g,' ').trim(),linje=(m,v)=>`Merke ${m.nr}: ${[ren(v.navn),v.andel&&`(siidaandel ${ren(v.andel).replace(/[()]/g,'')})`].filter(Boolean).join(' ')} [${m.id}]`;
 async function sendTekst(linjer,knapp){const t=(linjer.length===1?'Eier fra Reinmerker:':'Eiere fra Reinmerker:')+'\n\n'+linjer.join('\n')+'\n\nKopier hele meldingen, åpne Reinmerker-appen og trykk «Del navn» og «Lim inn navn».'+(URLEN?'\nHar du ikke appen? '+URLEN:'');
  if(navigator.share)try{await navigator.share({text:t});return}catch(x){if(x.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t);knapp.textContent='Kopiert. Lim inn i en melding.'}catch{knapp.textContent='Kunne ikke sende. Bruk fil i stedet.'}}
-$('nmeld').onclick=()=>sendTekst(mine().map(([id,v])=>[M.find(m=>m.id===+id),v.navn]).filter(x=>x[0]).sort((a,b)=>a[0].nr-b[0].nr).map(x=>linje(...x)),$('nmeld'));
-function nAnt(){const n=mine().length;$('nant').textContent=n?`Du har lagt inn ${flert(n,'navn','navn')}. Favoritter blir ikke med.`:'Du har ikke lagt inn noen navn ennå. Trykk på et merke for å skrive inn eieren.';$('nsend').disabled=$('nmeld').disabled=!n;$('nmeld').textContent='Send som melding';}
+$('nmeld').onclick=()=>sendTekst(mine().map(([id,v])=>[M.find(m=>m.id===+id),v]).filter(x=>x[0]).sort((a,b)=>a[0].nr-b[0].nr).map(x=>linje(...x)),$('nmeld'));
+function nAnt(){const n=mine().length;$('nant').textContent=n?`Du har lagt inn eier på ${flert(n,'merke','merker')}. Siidaandel blir med, men ikke favoritter.`:'Du har ikke lagt inn noen navn ennå. Trykk på et merke for å skrive inn eieren.';$('nsend').disabled=$('nmeld').disabled=!n;$('nmeld').textContent='Send som melding';}
 $('bdel').onclick=()=>{nAnt();$('ntekst').hidden=true;$('ntekst').value='';$('nsend').textContent='Lag fil og send';$('nres').textContent='';$('nfil').value='';nd.showModal();nd.scrollTop=0};
 $('nlukk').onclick=()=>nd.close();nd.addEventListener('click',e=>{if(e.target===nd)nd.close()});
-$('nsend').onclick=async()=>{const med=$('nmed').checked,rader=mine().map(([id,v])=>({id:+id,nr:M.find(m=>m.id===+id)?.nr,navn:v.navn,...(med&&v.notat?{notat:v.notat}:{})}));
+$('nsend').onclick=async()=>{const med=$('nmed').checked,rader=mine().map(([id,v])=>({id:+id,nr:M.find(m=>m.id===+id)?.nr,navn:v.navn,...(v.andel?{andel:v.andel}:{}),...(med&&v.notat?{notat:v.notat}:{})}));
  const f=new File([JSON.stringify({type:'reinmerker-navn',versjon:1,navn:rader},null,1)],'reinmerker-navn.txt',{type:'text/plain'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'Navn til Reinmerker'});return}}catch(x){if(x.name==='AbortError')return}
  const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);$('nsend').textContent='Filen er lagret. Send den som vedlegg.'};
-function lesMelding(t){return[...t.matchAll(/Merke\s+(\d+):\s+(.+?)\s*\[(\d+)\]/g)].filter(x=>M.some(m=>m.id===+x[3]&&m.nr===+x[1])).map(x=>({id:+x[3],navn:x[2]}))}
+function lesMelding(t){return[...t.matchAll(/Merke\s+(\d+):\s+(.+?)\s*\[(\d+)\]/g)].filter(x=>M.some(m=>m.id===+x[3]&&m.nr===+x[1])).map(x=>{const a=x[2].match(/^(.*?)\s*\(siidaandel ([^()]+)\)$/);return a?{id:+x[3],navn:a[1],andel:a[2]}:{id:+x[3],navn:x[2]}})}
 function les(t){let d;try{d=JSON.parse(t)}catch{const l=lesMelding(t);if(!l.length)throw 0;d={type:'reinmerker-navn',navn:l}}if(d?.type!=='reinmerker-navn'||!Array.isArray(d.navn))throw 0;const kjent=new Map(M.map(m=>[m.id,m])),ut=new Map();
- for(const r of d.navn){const m=kjent.get(r?.id),n=typeof r?.navn==='string'?r.navn.trim().slice(0,120):'';if(m&&n)ut.set(m.id,{m,navn:n,notat:typeof r.notat==='string'?r.notat.trim().slice(0,400):''})}return[...ut.values()]}
+ for(const r of d.navn){const m=kjent.get(r?.id),T=(k,n)=>typeof r?.[k]==='string'?r[k].trim().slice(0,n):'',x={m,navn:T('navn',120),andel:T('andel',30),notat:T('notat',400)};if(m&&(x.navn||x.andel))ut.set(m.id,x)}return[...ut.values()]}
 $('nfil').onchange=async()=>{const fil=$('nfil').files[0];if(!fil)return;let t='';try{if(fil.size<5e6)t=await fil.text()}catch{}$('nfil').value='';hentInn(t,'Filen kan ikke leses.','Velg en fil som er laget med «Del navn» i appen.');nd.scrollTop=0};
 const IKKE=['Fant ingen navn i det du limte inn.','Kopier hele meldingen du fikk, og prøv igjen.'];
 $('nlim').onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catch{}if(t&&t.trim()){$('ntekst').hidden=true;hentInn(t,...IKKE)}else{$('nres').textContent='';$('ntekst').hidden=false;$('ntekst').value='';$('ntekst').focus()}};
 $('ntekst').oninput=()=>{const t=$('ntekst').value;if(!t.trim())return;try{les(t);$('ntekst').value=''}catch{}hentInn(t,...IKKE)};
 function hentInn(tekst,f1,f2){const R=$('nres');let rader;try{rader=les(tekst)}catch{R.innerHTML=`<p><b>${f1}</b> ${f2}</p>`;return}
- const nye=rader.filter(r=>!navn[r.m.id]?.navn),ulik=rader.filter(r=>navn[r.m.id]?.navn&&fold(navn[r.m.id].navn)!==fold(r.navn)),like=rader.length-nye.length-ulik.length;
+ // Ulik: begge har fylt ut samme felt, men forskjellig. Ny: fyller bare ut noe som mangler.
+ const fa=t=>fold(t).replace(/\s+/g,''),G=r=>navn[r.m.id]||{},strid=r=>(r.navn&&G(r).navn&&fold(r.navn)!==fold(G(r).navn))||(r.andel&&G(r).andel&&fa(r.andel)!==fa(G(r).andel));
+ const ulik=rader.filter(strid),nye=rader.filter(r=>!strid(r)&&((r.navn&&!G(r).navn)||(r.andel&&!G(r).andel))),like=rader.length-nye.length-ulik.length;
  if(!nye.length&&!ulik.length){R.innerHTML=`<p>${rader.length?'Du har allerede alle disse navnene.':'Fant ingen navn.'}</p>`;return}
  const inn=()=>{const før={...navn},ny={...navn},valgt=[...nye,...ulik.filter((_,i)=>R.querySelector(`[data-i="${i}"]`)?.checked)];
-  for(const r of valgt){const g=ny[r.m.id]||{},notat=g.notat||r.notat;ny[r.m.id]={navn:r.navn,notat,fav:!!g.fav,f:fold(r.navn+' '+notat)}}
+  for(const r of valgt){const g=ny[r.m.id]||{},v={navn:r.navn||g.navn||'',andel:r.andel||g.andel||'',notat:g.notat||r.notat,fav:!!g.fav};ny[r.m.id]={...v,f:egenF(v)}}
   try{skriv(ny)}catch{R.innerHTML='<p><b>Navnene ble ikke lagret.</b> Telefonen har ikke nok plass.</p>';return}
-  $('ntekst').hidden=true;R.innerHTML=`<p><b>${valgt.length} navn er hentet inn.</b>${like?` ${like} hadde du fra før.`:''}</p>${valgt.length<=5?valgt.map(r=>`<p>Merke ${E(r.m.nr)}: ${E(r.navn)}</p>`).join(''):''}<button type="button" class="kn lys" id="nangre">Angre</button>`;
+  $('ntekst').hidden=true;R.innerHTML=`<p><b>${valgt.length} navn er hentet inn.</b>${like?` ${like} hadde du fra før.`:''}</p>${valgt.length<=5?valgt.map(r=>`<p>Merke ${E(r.m.nr)}: ${E(eier(r))}</p>`).join(''):''}<button type="button" class="kn lys" id="nangre">Angre</button>`;
   $('nangre').onclick=()=>{try{skriv(før);R.innerHTML='<p>Navnene er fjernet igjen.</p>'}catch{}}};
  if(!ulik.length)return inn();
- R.innerHTML=(nye.length||like?`<p><b>${flert(nye.length,'nytt navn','nye navn')}</b>${like?`, og ${like} du har fra før`:''}.</p>`:'')+`<p><b>${flert(ulik.length,'merke har','merker har')} et annet navn hos deg.</b> Dine navn beholdes hvis du ikke krysser av.</p><ul>${ulik.map((r,i)=>`<li><label class="kr"><input type="checkbox" data-i="${i}"><span>Merke ${E(r.m.nr)}: bytt <b>${E(navn[r.m.id].navn)}</b> med <b>${E(r.navn)}</b></span></label></li>`).join('')}</ul><button type="button" class="kn" id="nhent">Hent inn navnene</button>`;$('nhent').onclick=inn}
+ R.innerHTML=(nye.length||like?`<p><b>${flert(nye.length,'nytt navn','nye navn')}</b>${like?`, og ${like} du har fra før`:''}.</p>`:'')+`<p><b>${flert(ulik.length,'merke har','merker har')} andre opplysninger hos deg.</b> Dine beholdes hvis du ikke krysser av.</p><ul>${ulik.map((r,i)=>`<li><label class="kr"><input type="checkbox" data-i="${i}"><span>Merke ${E(r.m.nr)}: bytt <b>${E(eier(G(r)))}</b> med <b>${E(eier(r))}</b></span></label></li>`).join('')}</ul><button type="button" class="kn" id="nhent">Hent inn navnene</button>`;$('nhent').onclick=inn}
 const synlig=m=>!m.borte||!!navn[m.id];
 const iFav=m=>!st.fav||!!navn[m.id]?.fav;
-const kort=m=>`<article class="m"><button type="button" class="k" data-id="${m.id}"><span class="t"><b>${E(m.nr)}</b><span>${E(dnavn(m))}</span></span>${bilde(m)}${orer(m)}${navn[m.id]?.navn?`<span class="navn">${E(navn[m.id].navn)}</span>`:''}${m.borte?`<small class="ut">Ikke lenger i registeret fra ${dag(m.borte)}</small>`:m.ut?'<small class="ut">Merket er utgående</small>':''}</button><div class="bunn">${eierKnapp(m)}${stjerne(m.id)}</div></article>`;
+const kort=m=>`<article class="m"><button type="button" class="k" data-id="${m.id}"><span class="t"><b>${E(m.nr)}</b><span>${E(dnavn(m))}</span></span>${bilde(m)}${orer(m)}${eier(navn[m.id])?`<span class="navn">${[navn[m.id].navn,navn[m.id].andel&&'Siidaandel '+navn[m.id].andel].filter(Boolean).map(E).join('<br>')}</span>`:''}${m.borte?`<small class="ut">Ikke lenger i registeret fra ${dag(m.borte)}</small>`:m.ut?'<small class="ut">Merket er utgående</small>':''}</button><div class="bunn">${eierKnapp(m)}${stjerne(m.id)}</div></article>`;
 // --- endringer i registeret. Loggen dekker alle versjoner, så ingen går glipp av noe selv om de hopper over en oppdatering ---
 const dag=d=>{const[y,m,t]=String(d).split('-').map(Number);return new Date(y,m-1,t).toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'})};
 const ider=l=>[...new Set([...l.endret.map(e=>e.id),...l.borte,...l.etter.map(e=>e[0])])],usett=()=>EN.logg.filter(l=>l.v>(sett??EN.versjon));
@@ -188,11 +193,11 @@ function hva(l,i){const e=l.endret.find(e=>e.id===i),ut=[];if(l.nye.includes(i))
   if(e.f.p)ut.push(`<span class="fe">${[['Før',0],['Nå',1]].map(([t,n])=>`<span><small>${t}</small><svg class="bilde" viewBox="-20 -10 4260 1520" role="img" aria-label="Tegningen ${t.toLowerCase()}"><path fill-rule="evenodd" d="${E(e.f.p[n])}"/></svg></span>`).join('')}</span>`);if(!ut.length)ut.push('<span>Inndelingen av snittene er oppdatert</span>')}
  if(l.etter.some(x=>x[0]===i))ut.push('<span>Merkenummeret er registrert på nytt. Eieren kan være en annen.</span>');return ut.join('')}
 function historie(m){const l=EN.logg.filter(l=>l.nye.includes(m.id)||ider(l).includes(m.id)).reverse(),fra=EN.logg.flatMap(l=>l.etter).find(x=>x[1]===m.id),til=EN.logg.flatMap(l=>l.etter).find(x=>x[0]===m.id);if(!l.length&&!fra)return'';
- return`<section class="hist"><h3>Endringer i registeret</h3>${l.map(x=>`<p><b>${dag(x.dato)}</b>${hva(x,m.id)}</p>`).join('')}${navn[m.id]?.navn&&l.some(x=>ider(x).includes(m.id))?'<p><b>Sjekk at eieren du har skrevet inn, fortsatt stemmer.</b> Registeret viser ikke eierskifter åpent.</p>':''}${til?`<button type="button" class="kn lys" data-gaa="${til[1]}">Åpne den nye registreringen</button>`:''}${fra?`<button type="button" class="kn lys" data-gaa="${fra[0]}">Åpne den tidligere registreringen</button>`:''}</section>`}
+ return`<section class="hist"><h3>Endringer i registeret</h3>${l.map(x=>`<p><b>${dag(x.dato)}</b>${hva(x,m.id)}</p>`).join('')}${eier(navn[m.id])&&l.some(x=>ider(x).includes(m.id))?'<p><b>Sjekk at eieren du har skrevet inn, fortsatt stemmer.</b> Registeret viser ikke eierskifter åpent.</p>':''}${til?`<button type="button" class="kn lys" data-gaa="${til[1]}">Åpne den nye registreringen</button>`:''}${fra?`<button type="button" class="kn lys" data-gaa="${fra[0]}">Åpne den tidligere registreringen</button>`:''}</section>`}
 const tall=l=>[[l.nye.length,'nytt','nye'],[l.endret.length,'endret','endret'],[l.borte.length,'fjernet','fjernet']].filter(x=>x[0]).map(x=>x[0]+' '+(x[0]===1?x[1]:x[2])).join(', ');
 function stripe(){const b=$('reg'),u=usett(),n=new Set(u.flatMap(mineI)).size;b.hidden=false;b.className=n?'ny':'';
  b.innerHTML=n?`${n} av merkene dine ${n===1?'har en endring':'har endringer'} i registeret. <u>Se hva</u>`:u.length?`Registeret er endret: ${tall({nye:u.flatMap(l=>l.nye),endret:u.flatMap(l=>l.endret),borte:u.flatMap(l=>l.borte)})}. <u>Se hva</u>`:`${sjekket?'Sjekket mot registeret':'Merkene er fra'} ${dag(sjekket||EN.dato)}. <u>Endringer</u>`}
-const rad=(l,i,min)=>{const m=M.find(m=>m.id===i);return m?`<button type="button" class="en${min?' min':''}" data-m="${i}"><b>Merke ${E(m.nr)}</b> <small>${E(dnavn(m))}${navn[i]?.navn?' · '+E(navn[i].navn):''}</small>${hva(l,i)}</button>`:''};
+const rad=(l,i,min)=>{const m=M.find(m=>m.id===i);return m?`<button type="button" class="en${min?' min':''}" data-m="${i}"><b>Merke ${E(m.nr)}</b> <small>${E(dnavn(m))}${eier(navn[i])?' · '+E(eier(navn[i])):''}</small>${hva(l,i)}</button>`:''};
 $('reg').onclick=()=>{const u=usett(),L=[...EN.logg].reverse(),mi=L.flatMap(l=>mineI(l).map(i=>rad(l,i,u.includes(l))));
  $('einn').innerHTML=(mi.length?`<h3>Dine merker</h3><p>Merker du har navn, notat eller favoritt på. Det du har lagret, er beholdt.</p>${mi.join('')}`:'')+(L.length?'<h3>Alle endringer</h3>'+L.map((l,n)=>`<details${n===0&&!mi.length?' open':''}><summary>${dag(l.dato)}: ${tall(l)}</summary>${[...ider(l),...l.nye].map(i=>rad(l,i)).join('')}</details>`).join(''):`<p>Ingen endringer siden appen ble laget ${dag('2027-01-01')}.</p>`)+'<p>Registeret viser ikke eierskifter åpent. Sjekk i Mearka hvis du er usikker på hvem som eier et merke.</p>';
  sett=EN.versjon;try{localStorage.setItem(SE,sett)}catch{}$('edlg').showModal();$('edlg').scrollTop=0};
@@ -261,10 +266,10 @@ function vismerke(id,felt){const m=M.find(m=>m.id===id);if(!m)return;open=id;con
  dlg.innerHTML=`<div class="to"><h2 id="dt">Merke ${E(m.nr)}</h2><button type="button" class="x" id="lukk" aria-label="Lukk">×</button></div>${bilde(m)}${orer(m)}
  <dl><dt>Distrikt</dt><dd>${E(dnavn(m))}</dd><dt>Område</dt><dd>${E(O[m.o]||'Ikke oppgitt')}</dd><dt>Registrert</dt><dd>${E(m.ar)}</dd>${m.borte?`<dt>Status</dt><dd>Ikke lenger i registeret fra ${dag(m.borte)}</dd>`:m.ut?'<dt>Status</dt><dd>Merket er utgående</dd>':''}</dl>${historie(m)}${stjerne(id)}
  <section class="eier" id="eier"><h3>Se eier</h3>${klar()?`<p>Mearka åpner merke ${E(m.nr)}. Trykk «Logg inn for å se mer» og bruk BankID, så kommer du tilbake til det samme merket.</p><a data-mearka href="${lenke(m)}" target="_blank" rel="noopener">Se eier av merke ${E(m.nr)}</a><p>Får du en feilmelding? <a class="l" data-mearka href="${MEARKA}/app" target="_blank" rel="noopener">Åpne Mearka</a>, vent til siden vises, og prøv igjen.</p>`:`<p>Første gang må Mearka åpnes én gang på denne enheten. Senere går «Se eier» rett til merket.</p><a data-mearka href="${MEARKA}/app" target="_blank" rel="noopener">1. Åpne Mearka, og kom tilbake hit</a><a data-mearka href="${lenke(m)}" target="_blank" rel="noopener">2. Se eier av merke ${E(m.nr)}</a><p>I steg 2 trykker du «Logg inn for å se mer» og bruker BankID. Da kommer du tilbake til det samme merket.</p>`}<p>Du må være registrert reineier eller ha fått tilgang, og du trenger dekning.</p></section>
- <form id="nf"><label>Eier<input id="nn" maxlength="120" autocomplete="off" value="${E(felt?felt[0]:n.navn)}"></label><label>Notat<input id="nt" maxlength="400" autocomplete="off" value="${E(felt?felt[1]:n.notat)}"></label><button id="nb">Lagre</button><button type="button" id="nett" hidden>Send navnet</button><p id="ns" role="status">Bare du ser det du skriver her. Navnet blir søkbart for deg.</p></form>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelectorAll('[data-gaa]').forEach(b=>b.onclick=()=>vismerke(+b.dataset.gaa));$('lukk').onclick=()=>dlg.close();const ett=()=>{$('nett').hidden=!lok||!navn[id]?.navn;$('nett').textContent='Send navnet'};ett();$('nett').onclick=()=>sendTekst([linje(m,navn[id].navn)],$('nett'));
- $('nf').onsubmit=async e=>{e.preventDefault();const s=$('ns'),a=$('nn').value.trim(),t=$('nt').value.trim();
-  $('nb').disabled=true;s.textContent='Lagrer …';try{await lagre(id,{navn:a,notat:t});ett();s.textContent=a||t?'Lagret.':'Fjernet.';if(st.q)sok();else tegn()}catch(x){s.textContent=/^(Kan|Henter)/.test(x.message)?x.message:'Lagringen mislyktes. Prøv igjen.'}$('nb').disabled=false}}
+ <form id="nf"><label>Eier<input id="nn" maxlength="120" autocomplete="off" value="${E(felt?felt[0]:n.navn)}"></label><label>Siidaandel<input id="na" maxlength="30" autocomplete="off" autocapitalize="characters" value="${E(felt?felt[2]:n.andel)}"></label><label>Notat<input id="nt" maxlength="400" autocomplete="off" value="${E(felt?felt[1]:n.notat)}"></label><button id="nb">Lagre</button><button type="button" id="nett" hidden>Send navnet</button><p id="ns" role="status">Bare du ser det du skriver her. Eier og siidaandel finner du i Mearka etter innlogging, og du kan søke på dem her.</p></form>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelectorAll('[data-gaa]').forEach(b=>b.onclick=()=>vismerke(+b.dataset.gaa));$('lukk').onclick=()=>dlg.close();const ett=()=>{$('nett').hidden=!lok||!eier(navn[id]);$('nett').textContent='Send navnet'};ett();$('nett').onclick=()=>sendTekst([linje(m,navn[id])],$('nett'));
+ $('nf').onsubmit=async e=>{e.preventDefault();const s=$('ns'),a=$('nn').value.trim(),t=$('nt').value.trim(),sa=$('na').value.trim();
+  $('nb').disabled=true;s.textContent='Lagrer …';try{await lagre(id,{navn:a,andel:sa,notat:t});ett();s.textContent=a||t||sa?'Lagret.':'Fjernet.';if(st.q)sok();else tegn()}catch(x){s.textContent=/^(Kan|Henter)/.test(x.message)?x.message:'Lagringen mislyktes. Prøv igjen.'}$('nb').disabled=false}}
 $('liste').onclick=e=>{const b=e.target.closest('[data-id]');if(b)return vismerke(+b.dataset.id);const o=e.target.closest('[data-eier]');if(o){vismerke(+o.dataset.eier);$('eier').scrollIntoView({block:'center'})}};
 dlg.addEventListener('close',()=>open=null);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 // --- oppstart ---
@@ -283,10 +288,10 @@ async function start(gml){
   $('last').hidden=true;
   if(gml?.st){st=gml.st;$('q').value=st.q}velg(st.d);if(gml?.open)vismerke(gml.open,gml.felt)
  }catch(x){console.error(x);$('lt').textContent='Merkene kunne ikke hentes. Last siden på nytt.';$('lp').hidden=true}
- try{const c=window.claude;if(!c?.use){lok=true;$('bdel').hidden=false;$('hvor').textContent='Navn og favoritter lagres bare på denne enheten. Navn kan du sende til andre med «Del navn».';navn=JSON.parse(localStorage.getItem(LS)||'{}');Object.values(navn).forEach(v=>v.f=fold((v.navn||'')+' '+(v.notat||'')));if(M.length)tegn();return}const[u,b]=await Promise.all([c.use('user'),c.use('db')]);uid=u&&await u.id();db=b;
-  if(db&&uid)db.collection('data/users/'+uid).onSnapshot(s=>{if(s.metadata?.fromCache!==true)lest=true;navn={};s.docs.forEach(d=>{const v=d.data();navn[d.id]={navn:v.navn||'',notat:v.notat||'',fav:!!v.fav,f:fold((v.navn||'')+' '+(v.notat||''))}});if(M.length){if(st.q||st.fav){const v=vis;sok();vis=Math.max(v,24)}tegn();if(open&&dlg.open&&document.activeElement?.form!==$('nf')&&!$('nn').value&&!$('nt').value&&navn[open]){$('nn').value=navn[open].navn;$('nt').value=navn[open].notat}}},()=>{})}catch(x){console.error(x)}}
+ try{const c=window.claude;if(!c?.use){lok=true;$('bdel').hidden=false;$('hvor').textContent='Navn og favoritter lagres bare på denne enheten. Navn kan du sende til andre med «Del navn».';navn=JSON.parse(localStorage.getItem(LS)||'{}');Object.values(navn).forEach(v=>v.f=egenF(v));if(M.length)tegn();return}const[u,b]=await Promise.all([c.use('user'),c.use('db')]);uid=u&&await u.id();db=b;
+  if(db&&uid)db.collection('data/users/'+uid).onSnapshot(s=>{if(s.metadata?.fromCache!==true)lest=true;navn={};s.docs.forEach(d=>{const v=d.data();navn[d.id]={navn:v.navn||'',andel:v.andel||'',notat:v.notat||'',fav:!!v.fav,f:egenF(v)}});if(M.length){if(st.q||st.fav){const v=vis;sok();vis=Math.max(v,24)}tegn();if(open&&dlg.open&&document.activeElement?.form!==$('nf')&&!$('nn').value&&!$('nt').value&&!$('na').value&&navn[open]){$('na').value=navn[open].andel;$('nn').value=navn[open].navn;$('nt').value=navn[open].notat}}},()=>{})}catch(x){console.error(x)}}
 addEventListener('resize',()=>K&&setV(V));
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,open,felt:open&&$('nn')?[$('nn').value,$('nt').value]:null}));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,open,felt:open&&$('nn')?[$('nn').value,$('nt').value,$('na').value]:null}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }</script><dialog id="idlg" aria-labelledby="it"><div class="to"><h2 id="it">Legg appen på telefonen</h2><button type="button" class="x" id="ilukk" aria-label="Lukk">×</button></div>
 <p id="iom">Da får du Reinmerker som et ikon på telefonen, og den virker uten dekning.</p>
