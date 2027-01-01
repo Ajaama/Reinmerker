@@ -53,7 +53,7 @@ main{max-width:1240px;margin:auto;padding:16px;display:grid;gap:18px;grid-templa
 html:has(dialog[open]){overflow:hidden}
 @media(max-width:899px){#svg{height:44vh}.uk #kart{display:none}.dv #tilm{display:block}}
 #snitt{width:min(760px,100%);padding:0;overflow:auto;overscroll-behavior:contain}#snitt>*{padding-left:16px;padding-right:16px}
-#stopp{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:14px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}#stopp h2{font-size:24px}
+#sdist{display:flex;align-items:center;gap:12px;margin-top:12px}#sdist label{font-weight:700}#sdsel{flex:1;min-width:0;min-height:48px;padding:0 10px;border:1.5px solid var(--dist);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}#stopp{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:14px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}#stopp h2{font-size:24px}
 .ore{display:block;width:100%;max-width:340px;height:auto;margin:10px auto}.ore .sone{fill:transparent;cursor:pointer}.ore .sone.on{fill:var(--red);opacity:.55}.skar{fill:var(--line)}.ear{fill:var(--ear)}
 #pos{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}#pos small{color:var(--dim);font-size:13px}
 #pos button{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 8px;min-height:44px}#pos button.on{background:var(--red);border-color:var(--red);color:light-dark(#fff,#14060a);font-weight:700}
@@ -104,7 +104,7 @@ footer{background:var(--panel);padding:24px 16px;font-size:15px}footer p{max-wid
 <div id="mld" role="status" hidden></div>
 <button type="button" id="opp" hidden>Til toppen</button>
 <dialog id="snitt" aria-labelledby="sht"><div id="stopp"><div class="to"><h2 id="sht">Velg snitt</h2><button type="button" class="x" id="slk" aria-label="Lukk">×</button></div></div>
-<div><svg class="ore" id="ore" viewBox="-10 -10 4240 1520" aria-hidden="true"></svg><div id="pos"></div><p id="fhj"></p></div><div id="former"></div>
+<div><div id="sdist"><label for="sdsel">Distrikt</label><select id="sdsel"></select></div><svg class="ore" id="ore" viewBox="-10 -10 4240 1520" aria-hidden="true"></svg><div id="pos"></div><p id="fhj"></p></div><div id="former"></div>
 <div id="sbunn"><button type="button" id="snull">Nullstill snitt</button><button type="button" id="svis"></button></div></dialog>
 <dialog id="edlg" aria-labelledby="edt"><div class="to"><h2 id="edt">Endringer i registeret</h2><button type="button" class="x" id="elukk" aria-label="Lukk">×</button></div><div id="einn"></div></dialog>
 <dialog id="ndlg" aria-labelledby="ndt"><div class="to"><h2 id="ndt">Del navn</h2><button type="button" class="x" id="nlukk" aria-label="Lukk">×</button></div>
@@ -282,17 +282,19 @@ $('dsel').onchange=()=>velg($('dsel').value);
 $('null').onclick=()=>{clearTimeout(tq);st={q:'',d:'',s:{},fav:false,l:''};$('q').value='';velg('');scrollTo(0,0)};
 // --- snittvelger ---
 const PO=[6,1,5,2,4,3],SO={6:'M700 0H2070V750H700z',5:'M0 0H700V1500H0z',4:'M700 750H2070V1500H700z',1:'M2150 0H3520V750H2150z',2:'M3520 0H4220V1500H3520z',3:'M2150 750H3520V1500H2150z'},HEL='M2070 80C1200-20 300 250 10 750c290 500 1190 770 2060 700zM2150 80c870-100 1770 170 2060 670-290 500-1190 770-2060 700z';
-$('bsnitt').onclick=()=>{former(1);$('snitt').showModal();$('snitt').scrollTop=0};$('slk').onclick=()=>$('snitt').close();$('snitt').addEventListener('click',e=>{if(e.target===$('snitt'))$('snitt').close()});
+$('sdsel').onchange=()=>velg($('sdsel').value);
+$('bsnitt').onclick=()=>{if(st.d.startsWith('x'))velg('');former(1);$('snitt').showModal();$('snitt').scrollTop=0};$('slk').onclick=()=>$('snitt').close();$('snitt').addEventListener('click',e=>{if(e.target===$('snitt'))$('snitt').close()});
 $('svis').onclick=()=>{$('snitt').close();tilListe()};$('snull').onclick=()=>{st.s={};sok()};
 function former(vis_){const n=Object.keys(st.s).length;$('bsnitt').textContent=n?`Snitt valgt: ${n}`:'Velg snitt på øret';
  if(!(vis_||$('snitt').open)||!M.length)return;
+ if(vis_)$('sdsel').innerHTML=$('dsel').innerHTML;$('sdsel').value=$('dsel').value;
  // Øret tegnes med alle valgte snitt: hvert snitt klipper bort sin del.
  const V=Object.keys(st.s);$('ore').innerHTML=`<defs>${V.map(p=>`<clipPath id="kl${p}"><path clip-rule="evenodd" d="${p<4?'M0 0H2110V1500H0z':'M2110 0H4220V1500H2110z'}${formen(p)}"/></clipPath>`).join('')}<clipPath id="klh"><path d="${HEL}"/></clipPath></defs><path class="skar" d="${HEL}"/>${V.map(p=>`<g clip-path="url(#kl${p})">`).join('')}<path class="ear" d="${HEL}"/>${'</g>'.repeat(V.length)}<g clip-path="url(#klh)">${PO.map(p=>`<path class="sone${tab==p?' on':''}" data-so="${p}" d="${SO[p]}"/>`).join('')}</g>`;
  $('pos').innerHTML='<small>Venstre øre</small><small>Høyre øre</small>'+PO.map(p=>`<button type="button" data-p="${p}" class="${tab==p?'on':''}" aria-pressed="${tab==p}" aria-label="${POS[p]}${st.s[p]?', snitt valgt':''}">${POS[p].replace(/^\S+ /,'').replace(/^./,c=>c.toUpperCase())}${st.s[p]?' ✓':''}</button>`).join('');
  const f=iTekst(),c={};M.forEach(m=>{const k=m.s[tab-1];if(k&&synlig(m)&&iFav(m)&&iDist(m)&&iSnitt(m,tab)&&f(m))c[k]=(c[k]||0)+1});
  $('former').innerHTML=S.filter(x=>x.p===tab&&(c[x.k]||st.s[tab]===x.k)).sort((a,b)=>(c[b.k]||0)-(c[a.k]||0)).map(x=>{const v=st.s[tab]===x.k;
   return `<button type="button" data-k="${E(x.k)}" aria-pressed="${v}" aria-label="Snittform ${E(x.k)}, ${flert(c[x.k]||0,'merke','merker')}"><svg viewBox="${tab<4?2100:0} -10 2120 1520" aria-hidden="true"><path class="skar" d="${HEL}"/><path class="ear" fill-rule="evenodd" d="${x.f}"/></svg>${v?'✓ Valgt':flert(c[x.k]||0,'merke','merker')}</button>`}).join('');
- $('fhj').textContent=!$('former').innerHTML?'Ingen av merkene i utvalget har snitt her.':st.s[tab]?'Trykk på det valgte snittet igjen for å fjerne det.':'Velg formen som ligner.';
+ $('fhj').textContent=n&&!treff.length?'Ingen merker passer alle valgene. Ta bort et snitt, eller velg et annet distrikt.':!$('former').innerHTML?'Ingen av merkene i utvalget har snitt her.':st.s[tab]?'Trykk på det valgte snittet igjen for å fjerne det.':'Velg formen som ligner.';
  $('snull').disabled=!n;$('svis').textContent=`Vis ${flert(treff.length.toLocaleString('nb-NO'),'merke','merker').replace(/^1 merker$/,'1 merke')}`}
 const bytt=p=>{tab=+p;former()};$('pos').onclick=e=>{const b=e.target.closest('[data-p]');if(b)bytt(b.dataset.p)};$('ore').onclick=e=>{const p=e.target.dataset?.so;if(p)bytt(p)};
 $('former').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;if(st.s[tab]===b.dataset.k)delete st.s[tab];else st.s[tab]=b.dataset.k;sok()};
