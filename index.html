@@ -18,10 +18,10 @@ h1{font-size:36px;font-weight:700}
 #q{width:100%;height:52px;margin-top:14px;border:0;border-radius:10px;padding:0 16px;background:#fff;color:#14203a;font-size:18px}
 #q::placeholder{color:#5b6781}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.fil select,.fil button{flex:1 1 150px;height:46px;border-radius:10px;border:1.5px solid #ffffff80;background:transparent;color:#fff;padding:0 12px;text-align:left}
+.fil select{flex-basis:100%!important}.fil select,.fil button{flex:1 1 150px;height:46px;border-radius:10px;border:1.5px solid #ffffff80;background:transparent;color:#fff;padding:0 12px;text-align:left}
 .fil option,.fil optgroup{color:#14203a;background:#fff}
 main{max-width:1240px;margin:auto;padding:16px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#kart{position:sticky;top:16px;align-self:start}#svg{height:min(72vh,660px)!important}}
+@media(min-width:900px){.fil select{flex-basis:260px!important}main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#kart{position:sticky;top:118px;align-self:start}#svg{height:min(66vh,660px)!important}}
 #boks{position:relative;border-radius:12px;overflow:hidden;background:var(--sea)}
 #svg{display:block;width:100%;height:58vh;max-height:520px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .land{fill:var(--land);stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
@@ -37,22 +37,36 @@ main{max-width:1240px;margin:auto;padding:16px;display:grid;gap:18px;grid-templa
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips button{border:1.5px solid var(--line);background:var(--bg);border-radius:22px;padding:0 14px}
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#14060a)}
-#ant{scroll-margin-top:12px;font-size:24px;margin:0 0 12px}
-#snitt{background:var(--panel);border-radius:12px;padding:14px;margin-bottom:16px}
-#snitt p{margin:0 0 10px}
-.ore{position:relative;max-width:520px;margin:auto}
-.ore svg{display:block;width:100%}
-.ore button{position:absolute;width:30%;height:36%;min-height:44px;border:2px dashed var(--red);border-radius:10px;background:light-dark(#ffffffd9,#0c1526d9);font-size:13px;line-height:1.15;padding:2px}
-.ore button.on{background:var(--red);color:light-dark(#fff,#14060a);border-style:solid}
-#former{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:12px;max-height:330px;overflow:auto}
-#former button{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px;font-size:14px}
-#former button[aria-pressed=true]{border:3px solid var(--red)}
-#former i{display:block;aspect-ratio:211/150;background:var(--ink);-webkit-mask-size:200% 100%;mask-size:200% 100%}
-#liste{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.m{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}.k{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;text-align:left;border:0;background:none;padding:14px}.k:focus-visible{outline-offset:-4px}.e{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;border:0;border-top:1.5px solid var(--line);background:none;font-weight:700;color:light-dark(#1746a8,#9dbcff)}.e:hover{background:var(--panel)}.fil button[aria-pressed=true]{background:#fff;color:#14203a;font-weight:700}.bunn{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--line)}.bunn .e{border:0}.bunn .e+.e{border-left:1.5px solid var(--line)}.st svg{width:22px;height:22px;margin-right:7px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.st[aria-pressed=true]{color:var(--red)}.st[aria-pressed=true] svg{fill:currentColor}dialog .st{width:100%;margin-bottom:14px;border:1.5px solid var(--dist);border-radius:10px;margin-top:14px}#mld{position:fixed;left:16px;right:16px;bottom:20px;z-index:9;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 16px}#reg{display:block;width:100%;border:0;background:var(--panel);padding:8px 16px;font-size:15px;text-align:center}#reg u{font-weight:700}#reg.ny{background:var(--red);color:light-dark(#fff,#14060a);font-weight:700}#edlg{max-width:620px}#edlg h3{font-size:20px;margin:18px 0 6px}#edlg p{margin:8px 0}#edlg summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.en{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;margin:8px 0}.en.min{border-color:var(--red)}.en span{display:block;font-size:15px}.en small{color:var(--dim);font-size:14px}.fe{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.fe .bilde{margin:2px 0}.hist{background:var(--panel);border-radius:12px;padding:14px;margin:0 0 14px}.hist h3{font-size:20px}.hist p{margin:6px 0;font-size:15px}.hist p>span{display:block}#ndlg{max-width:520px}#ndlg h3{font-size:20px;margin-top:16px}#ndlg p{margin:8px 0}.kn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;margin:10px 0;cursor:pointer}.kn:disabled{opacity:.5}.kn.lys{background:none;color:inherit;border:1.5px solid var(--dist)}.kr{display:flex;align-items:center;gap:10px;min-height:44px}.kr input{width:22px;height:22px;flex:none}.adv{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:15px}#nfil{position:absolute;opacity:0;width:1px;height:1px}label:has(+#nfil:focus-visible){outline:3px solid var(--red)}#ntekst{width:100%;border:1.5px solid var(--dist);border-radius:10px;background:var(--bg);padding:10px 12px}.liten2{font-size:14px;color:var(--dim)}#ndlg summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline}#nett{background:none;color:inherit;border:1.5px solid var(--dist)}#nres ul{list-style:none;padding:0;margin:8px 0;max-height:220px;overflow:auto}#nres li{padding:8px 0;border-top:1.5px solid var(--line)}.eier{background:var(--panel);border-radius:12px;padding:14px;margin:0 0 14px}.eier h3{font-size:20px}.eier p{margin:6px 0 10px;font-size:15px}.eier a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 12px;border-radius:10px;margin-top:8px;font-weight:700;text-decoration:none;background:var(--band);color:#fff}.eier .l{display:inline;padding:0;margin:0;min-height:0;background:none;color:inherit;text-decoration:underline}.eier a+a{background:none;color:inherit;border:1.5px solid var(--dist)}
+#linje{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line);padding:6px 16px}
+#linje .in{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:44px}#ant{font-size:22px;margin:0;flex:1}
+#null,.knl{border:0;background:none;font-weight:700;color:light-dark(#1746a8,#9dbcff);padding:0 8px}
+#filt{flex-basis:100%;display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}#filt::-webkit-scrollbar{display:none}
+#filt button{flex:none;display:flex;align-items:center;gap:8px;border:0;border-radius:22px;background:var(--panel);padding:0 14px;max-width:86vw;white-space:nowrap}#filt span{overflow:hidden;text-overflow:ellipsis}#filt b{font-size:20px;line-height:1}#filt svg{height:26px;fill:var(--ear)}
+.felt{position:relative}#tomq{position:absolute;right:2px;bottom:4px;width:44px;border:0;background:none;color:#14203a;font-size:24px}#q::-webkit-search-cancel-button{display:none}
+#opp{position:fixed;right:16px;bottom:20px;z-index:7;border:0;border-radius:24px;background:var(--band);color:#fff;font-weight:700;padding:0 18px;box-shadow:0 2px 10px #0005}
+#tilm{position:sticky;bottom:14px;z-index:3;box-shadow:0 2px 10px #0005;display:none;width:100%;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;margin-top:10px}
+#valgt .to{align-items:center}#valgt .std{flex:none;display:flex;align-items:center;gap:6px;border:1.5px solid var(--dist);border-radius:10px;background:none;padding:0 12px;font-weight:700}
+.std svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.std[aria-pressed=true]{color:var(--red)}.std[aria-pressed=true] svg{fill:currentColor}
+#favp{margin-bottom:16px}#favp h3,.lis h3{font-size:18px;margin:14px 0 0}#favp h3:first-child{margin-top:0}#favp p,.lis p{margin:6px 0;color:var(--dim)}.lis{margin-bottom:16px}
+.nyl{display:flex;gap:8px;margin-top:10px;padding:0;background:none}.nyl input{flex:1}.nyl button{padding:0 18px}
+.chips button{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:899px){#svg{height:44vh}.uk #kart{display:none}.dv #tilm{display:block}}
+#snitt{width:min(760px,100%);padding:0;overflow:auto;overscroll-behavior:contain}#snitt>*{padding-left:16px;padding-right:16px}
+#stopp{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:14px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}#stopp h2{font-size:24px}
+.ore{display:block;width:100%;max-width:340px;height:auto;margin:10px auto}.ore .sone{fill:transparent;cursor:pointer}.ore .sone.on{fill:var(--red);opacity:.55}.skar{fill:var(--line)}.ear{fill:var(--ear)}
+#pos{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}#pos small{color:var(--dim);font-size:13px}
+#pos button{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 8px;min-height:44px}#pos button.on{background:var(--red);border-color:var(--red);color:light-dark(#fff,#14060a);font-weight:700}
+#fhj{margin:10px 0 0;color:var(--dim)}
+#former{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;padding-top:10px;padding-bottom:16px}
+#former button{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:15px}#former button[aria-pressed=true]{outline:3px solid var(--red);border-color:var(--red);font-weight:700}
+#former svg{display:block;width:100%;height:auto;margin-bottom:6px}
+#sbunn{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;background:var(--bg);border-top:1.5px solid var(--line);padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}#sbunn button{flex:1;border-radius:10px;font-weight:700}#svis{border:0;background:var(--band);color:#fff}#snull{border:1.5px solid var(--dist);background:none}#snull:disabled{opacity:.4}
+#liste,#mbunn{scroll-margin-top:118px}#liste{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.m{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}.k{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;text-align:left;border:0;background:none;padding:14px}.k:focus-visible{outline-offset:-4px}.e{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;border:0;border-top:1.5px solid var(--line);background:none;font-weight:700;color:light-dark(#1746a8,#9dbcff)}.e:hover{background:var(--panel)}.fil button[aria-pressed=true]{background:#fff;color:#14203a;font-weight:700}.bunn{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--line)}.bunn .e{border:0}.bunn .e+.e{border-left:1.5px solid var(--line)}.st svg{width:22px;height:22px;margin-right:7px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.st[aria-pressed=true]{color:var(--red)}.st[aria-pressed=true] svg{fill:currentColor}dialog .st{width:100%;margin-bottom:14px;border:1.5px solid var(--dist);border-radius:10px;margin-top:14px}#mld{position:fixed;left:16px;right:16px;bottom:20px;z-index:9;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 16px}#mld button{border:0;background:none;font-weight:700;text-decoration:underline}#reg{display:block;width:100%;border:0;background:var(--panel);padding:8px 16px;font-size:15px;text-align:center}#reg u{font-weight:700}#reg.ny{background:var(--red);color:light-dark(#fff,#14060a);font-weight:700}#edlg{max-width:620px}#edlg h3{font-size:20px;margin:18px 0 6px}#edlg p{margin:8px 0}#edlg summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.en{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;margin:8px 0}.en.min{border-color:var(--red)}.en span{display:block;font-size:15px}.en small{color:var(--dim);font-size:14px}.fe{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.fe .bilde{margin:2px 0}.hist{background:var(--panel);border-radius:12px;padding:14px;margin:0 0 14px}.hist h3{font-size:20px}.hist p{margin:6px 0;font-size:15px}.hist p>span{display:block}#ndlg{max-width:520px}#ndlg h3{font-size:20px;margin-top:16px}#ndlg p{margin:8px 0}.kn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;margin:10px 0;cursor:pointer}.kn:disabled{opacity:.5}.kn.lys{background:none;color:inherit;border:1.5px solid var(--dist)}.kr{display:flex;align-items:center;gap:10px;min-height:44px}.kr input{width:22px;height:22px;flex:none}.adv{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:15px}#nfil{position:absolute;opacity:0;width:1px;height:1px}label:has(+#nfil:focus-visible){outline:3px solid var(--red)}#ntekst{width:100%;border:1.5px solid var(--dist);border-radius:10px;background:var(--bg);padding:10px 12px}.liten2{font-size:14px;color:var(--dim)}#ndlg summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline}#nett{background:none;color:inherit;border:1.5px solid var(--dist)}#nres ul{list-style:none;padding:0;margin:8px 0;max-height:220px;overflow:auto}#nres li{padding:8px 0;border-top:1.5px solid var(--line)}.eier{background:var(--panel);border-radius:12px;padding:14px;margin:0 0 14px}.eier h3{font-size:20px}.eier p{margin:6px 0 10px;font-size:15px}.eier a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 12px;border-radius:10px;margin-top:8px;font-weight:700;text-decoration:none;background:var(--band);color:#fff}.eier .l{display:inline;padding:0;margin:0;min-height:0;background:none;color:inherit;text-decoration:underline}.eier a+a{background:none;color:inherit;border:1.5px solid var(--dist)}
 .m:hover{border-color:var(--dist)}
 .m .t,.to{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.m b{font:700 22px "Familjen Grotesk",sans-serif}.m .t span{color:var(--dim);font-size:14px;text-align:right}
+.m .t .hd{color:inherit;text-align:left;flex:none;max-width:70%}.hd b{display:block;overflow-wrap:anywhere}.m .t .hd small{display:block;font-size:15px;color:var(--dim)}.m .t .hd .lgg{color:light-dark(#1746a8,#9dbcff);padding:4px 12px 4px 0}#dt small{display:block;font:400 17px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--dim)}.m b{font:700 22px "Familjen Grotesk",sans-serif}.m .t span{color:var(--dim);font-size:14px;text-align:right}
 .bilde{display:block;width:100%;height:auto;margin:10px 0 8px;fill:var(--ear)}
 .orer{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15px;line-height:1.35}
 .orer small{display:block;color:var(--dim);font-size:13px}
@@ -72,24 +86,26 @@ footer{background:var(--panel);padding:24px 16px;font-size:15px}footer p{max-wid
 [hidden]{display:none!important}
 </style></head><body>
 <header><div class="in"><h1>Reinmerker</h1>
-<input id="q" type="search" autocomplete="off" aria-label="Søk" placeholder="Distrikt, navn, nummer, snitt">
+<div class="felt"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Søk" placeholder="Siidaandel, merke, distrikt, eier"><button type="button" id="tomq" aria-label="Tøm søkefeltet" hidden>×</button></div>
 <div class="fil"><select id="dsel" aria-label="Distrikt"><option value="">Alle distrikter</option></select>
-<button id="bsnitt" type="button" aria-expanded="false" aria-controls="snitt">Velg snitt på øret</button>
+<button id="bsnitt" type="button" aria-haspopup="dialog">Velg snitt på øret</button>
 <button id="bfav" type="button" aria-pressed="false">Favoritter</button>
-<button id="bdel" type="button" hidden>Del navn</button>
-<button id="null" type="button" hidden>Nullstill</button></div></div></header>
+<button id="bdel" type="button" hidden>Del navn</button></div></div></header>
 <button type="button" id="reg" hidden></button>
+<div id="linje"><div class="in"><h2 id="ant" aria-live="polite"></h2><button id="null" type="button" hidden>Nullstill</button><div id="filt" role="group" aria-label="Valgte filtre. Trykk for å fjerne." hidden></div></div></div>
 <main><section id="kart" aria-label="Kart over reinbeitedistrikter"><div id="boks"><svg id="svg" role="group" aria-label="Trykk på et distrikt"></svg>
 <div class="zoom"><button type="button" data-z="1" aria-label="Zoom inn">+</button><button type="button" data-z="-1" aria-label="Zoom ut">−</button><button type="button" data-z="0" aria-label="Vis hele kartet">⤢</button></div></div>
-<div id="valgt" aria-live="polite"><p>Trykk på et distrikt i kartet for å se merkene der.</p></div></section>
-<section aria-label="Merker"><div id="snitt" hidden><p>Trykk der snittet sitter, og velg formen som ligner.</p>
-<div class="ore"><svg viewBox="0 0 422 150" aria-hidden="true"><path fill="var(--ear)" d="M207 8C120-2 30 25 1 75c29 50 119 77 206 70zM215 8c87-10 177 17 206 67-29 50-119 77-206 70z"/></svg><span id="pos"></span></div><div id="former"></div></div>
-<h2 id="ant" aria-live="polite"></h2><div id="last"><p id="lt">Henter merkene …</p><progress id="lp" max="1" value="0"></progress></div>
+<div id="valgt" aria-live="polite"><p>Trykk på et distrikt i kartet for å se merkene der.</p></div><button type="button" id="tilm"></button></section>
+<section aria-label="Merker"><div id="favp" hidden></div><p id="tom" hidden></p><div id="last"><p id="lt">Henter merkene …</p><progress id="lp" max="1" value="0"></progress></div>
 <div id="liste"></div><button id="mer" type="button" hidden></button></section></main>
 <footer><div class="in"><p>Merker, tegninger og snitt er hentet fra <a href="https://reinmerker-innsyn.landbruksdirektoratet.no">Mearka</a>, det offisielle merkeregisteret hos Landbruksdirektoratet. Tegningene er gjort om til vektorgrafikk for å være skarpe i alle størrelser. Distriktsgrensene er fra NIBIO.</p>
 <p>Registeret viser eiernavn bare etter innlogging med ID-porten. Navn du søker på her, er de du har lagt inn selv. <span id="off"></span> <span id="hvor">Navn og favoritter er bare synlige for deg.</span></p>
 <p>Siden er en kopi og kan være utdatert. Sjekk Mearka når det er viktig at opplysningene er riktige.</p></div></footer>
 <div id="mld" role="status" hidden></div>
+<button type="button" id="opp" hidden>Til toppen</button>
+<dialog id="snitt" aria-labelledby="sht"><div id="stopp"><div class="to"><h2 id="sht">Velg snitt</h2><button type="button" class="x" id="slk" aria-label="Lukk">×</button></div></div>
+<div><svg class="ore" id="ore" viewBox="-10 -10 4240 1520" aria-hidden="true"></svg><div id="pos"></div><p id="fhj"></p></div><div id="former"></div>
+<div id="sbunn"><button type="button" id="snull">Nullstill snitt</button><button type="button" id="svis"></button></div></dialog>
 <dialog id="edlg" aria-labelledby="edt"><div class="to"><h2 id="edt">Endringer i registeret</h2><button type="button" class="x" id="elukk" aria-label="Lukk">×</button></div><div id="einn"></div></dialog>
 <dialog id="ndlg" aria-labelledby="ndt"><div class="to"><h2 id="ndt">Del navn</h2><button type="button" class="x" id="nlukk" aria-label="Lukk">×</button></div>
 <h3>Har du fått navn?</h3><p>Kopier hele meldingen du fikk, og trykk her.</p><button type="button" class="kn" id="nlim">Lim inn navn</button><textarea id="ntekst" rows="4" aria-label="Lim inn meldingen her" placeholder="Hold inne her, og velg Lim inn" hidden></textarea><div id="nres" aria-live="polite"></div>
@@ -102,20 +118,55 @@ const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'
 const fold=s=>String(s??'').toLowerCase().replace(/ŋ/g,'n').replace(/đ/g,'d').replace(/ŧ/g,'t').replace(/ø/g,'o').replace(/æ/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const SYN={fremre:['ovddal','avtel'],bakre:['manil','manjil','mannjil','minngeld','minnjel'],hull:['raigi','raejkie']};
 const POS={6:'Venstre, fremre kant',1:'Høyre, fremre kant',5:'Venstre spiss',2:'Høyre spiss',4:'Venstre, bakre kant',3:'Høyre, bakre kant'};
-const PL={6:[19,0],1:[51,0],5:[0,32],2:[70,32],4:[19,64],3:[51,64]};
 let NY=[301,302,303,304,305,306,307,308,309];
 let lok=false,EN={versjon:1,dato:'2027-01-01',logg:[],arkiv:[]},sjekket='',sett=null;const SE='reinmerker-sett';
 const LS='reinmerker-navn';
 let M=[],S=[],K=null,D={},O={},navn={},db=null,uid=null,vis=24,treff=[],open=null,tab=6;
-let st={q:'',d:'',s:{}};
+let st={q:'',d:'',s:{},fav:false,l:''};
+// --- tilbake: hvert valg og hvert vindu er ett steg, så tilbakeknapp og tilbakesveip går ett steg tilbake ---
+const norm=s=>({q:s?.q||'',d:s?.d||'',s:{...s?.s},fav:!!s?.fav,l:s?.l||''}),lik=(a,b)=>JSON.stringify(a)===JSON.stringify(b),hs=(m,o)=>{try{history[m](o,'')}catch{}};
+const hist0=history.state?.st&&norm(history.state.st);hs('replaceState',{st:hist0||norm(st)});try{history.scrollRestoration='manual'}catch{}
+let forr=null,sprang=false,lukket=false;
+function spor(y,v){const n=norm(st);if(!forr||sprang||lik(n,forr)){forr=n;return}
+ const skriver=n.q&&forr.q&&lik({...n,q:''},{...forr,q:''});
+ if(history.state?.d||skriver)hs('replaceState',{...history.state,st:n});else{hs('replaceState',{...history.state,st:forr,y,v});hs('pushState',{st:n})}
+ forr=n;if(!history.state?.d&&$('liste').getBoundingClientRect().top<0)tilListe()}
+const tilListe=()=>$(st.fav?'favp':'liste').scrollIntoView({block:'start'});
+const visDialog=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){visDialog.call(this);if(!sprang)hs('pushState',{st:norm(st),d:this.id,m:this.id==='dlg'?open:0})};
+document.addEventListener('close',e=>{if(history.state?.d&&history.state.d===e.target.id){lukket=true;try{history.back()}catch{lukket=false}}},true);
+addEventListener('popstate',e=>{const s=e.state||{},ap=[...document.querySelectorAll('dialog[open]')],var_=lukket||ap.length>0;lukket=false;sprang=true;
+ try{ap.forEach(d=>{if(d.id!==s.d)d.close()});
+  if(s.d==='dlg'){if(M.length)vismerke(s.m)}else if(s.d){if(s.d==='snitt')former(1);const d=$(s.d);if(d&&!d.open)d.showModal()}
+  else if(var_){const n=norm(st);if(!lik(n,norm(s.st))){hs('pushState',{st:n});forr=n}}
+  else if(M.length){st=norm(s.st);if(st.l&&!LI.l.some(l=>l.id===st.l))st.l='';$('q').value=st.q;velg(st.d);if(s.v>24){vis=s.v;tegn()}scrollTo(0,s.y||0)}}
+ finally{sprang=false}});
+// --- egne lister og favorittdistrikter. Ligger for seg selv, så navn og favoritter fra før ikke røres ---
+const LK='reinmerker-lister';let LI={d:[],l:[]};
+const lesLi=()=>{try{const x=JSON.parse(localStorage.getItem(LK));return{d:(x?.d||[]).map(String),l:(x?.l||[]).filter(l=>l?.id&&l.navn&&Array.isArray(l.m))}}catch{return{d:[],l:[]}}};
+function skrivLi(n){try{localStorage.setItem(LK,JSON.stringify({versjon:1,...n}))}catch{meld('Ble ikke lagret. Telefonen har ikke nok plass.');return false}LI=n;return true}
+const har=id=>!!navn[id]||LI.l.some(l=>l.m.includes(id)),liste=()=>LI.l.find(l=>l.id===st.l);
+const iListe=(lid,id)=>{const n={...LI,l:LI.l.map(l=>l.id!==lid?l:{...l,m:l.m.includes(id)?l.m.filter(x=>x!==id):[...l.m,id]})};return skrivLi(n)};
+function nyListe(t,m){t=t.replace(/\s+/g,' ').trim();if(!t)return null;const g=LI.l.find(l=>fold(l.navn)===fold(t));if(g)return g.id;const id='l'+Date.now().toString(36);return skrivLi({...LI,l:[...LI.l,{id,navn:t,m}]})?id:null}
+const nyForm=(id,knapp,v='')=>`<form class="nyl" id="${id}" hidden><input maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="Navn på listen" placeholder="Navn på listen" value="${E(v)}"><button>${knapp}</button></form>`;
+const STJ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4L2.8 9.7l6.4-.8z"/></svg>';
+const distNavn=v=>v==='k16'?'Tidligere distrikt 16':v==='ingen'?'Uten distrikt':D[v]?.navn||K?.d.find(d=>d.v===v)?.navn||v;
+function distValg(){$('dsel').querySelector('[data-fd]')?.remove();const l=LI.d.filter(v=>v==='k16'||D[v]);if(l.length)$('dsel').options[0].insertAdjacentHTML('afterend',`<optgroup data-fd label="Favorittdistrikter">${l.map(v=>`<option value="${v}">${E(distNavn(v))}</option>`).join('')}</optgroup>`);$('dsel').value=st.d.startsWith('x')?'':st.d}
+function favPanel(){const P=$('favp');P.hidden=!st.fav||!lok;if(P.hidden)return;const s=Object.values(navn).filter(v=>v.fav).length,g=liste(),l=LI.d.filter(v=>v==='k16'||D[v]);
+ P.innerHTML=(l.length?`<h3>Distrikter</h3><div class="chips">${l.map(v=>`<button type="button" data-fdist="${v}">${E(distNavn(v))}</button>`).join('')}</div>`:'')+`<h3>Merker</h3><div class="chips"><button type="button" data-li="" aria-pressed="${!g}">Favoritter (${s})</button>${LI.l.map(x=>`<button type="button" data-li="${E(x.id)}" aria-pressed="${g===x}">${E(x.navn)} (${x.m.length})</button>`).join('')}<button type="button" id="nyl">+ Ny liste</button></div>${nyForm('fny','Lag')}`+
+ (g?`<div><button type="button" class="knl" id="lend">Endre navn</button><button type="button" class="knl" id="lslett">Slett listen</button></div>${nyForm('fend','Lagre',g.navn)}`:'')+(l.length?'':'<p>Et distrikt kan også være favoritt. Velg det i kartet, og trykk på stjernen.</p>');
+ const vf=(k,f)=>{if($(k))$(k).onclick=()=>{$(f).hidden=!$(f).hidden;if(!$(f).hidden)$(f).querySelector('input').focus()}};vf('nyl','fny');vf('lend','fend');
+ $('fny').onsubmit=e=>{e.preventDefault();const id=nyListe(e.target.querySelector('input').value,[]);if(id){st.l=id;sok()}};
+ if(g){$('fend').onsubmit=e=>{e.preventDefault();const t=e.target.querySelector('input').value.replace(/\s+/g,' ').trim();if(!t)return;if(LI.l.some(x=>x!==g&&fold(x.navn)===fold(t)))return meld('Du har allerede en liste med det navnet.');if(skrivLi({...LI,l:LI.l.map(x=>x===g?{...x,navn:t}:x)}))tegn()};
+  $('lslett').onclick=()=>{const f=LI;if(!skrivLi({...LI,l:LI.l.filter(x=>x!==g)}))return;st.l='';sok();meld(`Listen «${g.navn}» er slettet.`,()=>{if(skrivLi({...LI,l:f.l})){st.l=g.id;sok()}})}}}
+$('favp').onclick=e=>{const a=e.target.closest('[data-li]'),b=e.target.closest('[data-fdist]');if(a){st.l=a.dataset.li;sok()}else if(b){st={q:'',d:'',s:{},fav:false,l:''};$('q').value='';velg(b.dataset.fdist);scrollTo(0,0)}};
 // --- søk ---
 const ids=()=>st.d==='k16'?NY:st.d===''||st.d==='ingen'||st.d.startsWith('x')?null:[+st.d];
 const iDist=m=>st.d===''||(st.d==='ingen'?m.d==null:st.d.startsWith('x')?false:ids().includes(m.d));
 const iSnitt=(m,u)=>Object.keys(st.s).every(p=>p==u||m.s[p-1]===st.s[p]);
 function iTekst(){const t=fold(st.q).split(/[\s,;]+/).filter(Boolean);
  return m=>t.every(w=>/^\d+$/.test(w)?String(m.nr)===w||m.dn.includes(w)||(navn[m.id]?.andel||'').match(/\d+/g)?.includes(w):(SYN[w]||[w]).some(x=>m.f.includes(x)||(navn[m.id]&&navn[m.id].f.includes(x))))}
-function sok(){vis=24;const f=iTekst(),q=st.q.trim();treff=M.filter(m=>synlig(m)&&iFav(m)&&iDist(m)&&iSnitt(m)&&f(m));
- if(/^\d+$/.test(q))treff.sort((a,b)=>(b.nr==q)-(a.nr==q));tegn();former()}
+function sok(){const y=scrollY,v0=vis;vis=24;const f=iTekst(),q=st.q.trim();treff=M.filter(m=>synlig(m)&&iFav(m)&&iDist(m)&&iSnitt(m)&&f(m));
+ const qa=fold(q).replace(/\s+/g,''),ea=m=>qa&&fold(navn[m.id]?.andel).replace(/\s+/g,'')===qa;if(treff.some(ea))treff.sort((a,b)=>ea(b)-ea(a));else if(/^\d+$/.test(q))treff.sort((a,b)=>(b.nr==q)-(a.nr==q));tegn();former();spor(y,v0)}
 const bilde=m=>`<svg class="bilde" viewBox="-20 -10 4260 1520" role="img" aria-label="Tegning av merke ${E(m.nr)}. Venstre øre: ${E(m.v||'ikke beskrevet')}. Høyre øre: ${E(m.h||'ikke beskrevet')}."><path fill-rule="evenodd" d="${E(m.p)}"/></svg>`;
 const orer=m=>`<span class="orer"><span><small>Venstre øre</small>${E(m.v||'Ikke beskrevet')}</span><span><small>Høyre øre</small>${E(m.h||'Ikke beskrevet')}</span></span>`;
 const dnavn=m=>m.d==null?'Uten distrikt':D[m.d].navn;
@@ -126,10 +177,10 @@ const eierKnapp=m=>klar()?`<a class="e" data-mearka href="${lenke(m)}" target="_
 document.addEventListener('click',e=>{if(!e.target.closest('[data-mearka]'))return;const ny=!klar();sist=Date.now();try{localStorage.setItem(MK,sist)}catch{}
  if(ny)setTimeout(()=>{document.querySelectorAll('#liste [data-eier]').forEach(b=>{const m=M.find(m=>m.id===+b.dataset.eier);b.outerHTML=eierKnapp(m)})},300)});
 const stjerne=id=>{const p=!!navn[id]?.fav;return`<button type="button" class="e st" data-fav="${id}" aria-pressed="${p}" aria-label="Favoritt, merke ${E(M.find(m=>m.id===id)?.nr)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4L2.8 9.7l6.4-.8z"/></svg>Favoritt</button>`};
-let mt;function meld(t){$('mld').textContent=t;$('mld').hidden=false;if(dlg.open)dlg.append($('mld'));else document.body.append($('mld'));clearTimeout(mt);mt=setTimeout(()=>$('mld').hidden=true,5000)}
+let mt;function meld(t,angre){$('mld').textContent=t;if(angre){const b=document.createElement('button');b.type='button';b.textContent='Angre';b.onclick=()=>{$('mld').hidden=true;angre()};$('mld').append(' ',b)}$('mld').hidden=false;if(dlg.open)dlg.append($('mld'));else document.body.append($('mld'));clearTimeout(mt);mt=setTimeout(()=>$('mld').hidden=true,5000)}
 // Søketekst for det brukeren har skrevet. Siidaandel kan skrives med eller uten mellomrom (VJ53, VJ 53).
 const egenF=v=>fold([v.navn,v.andel,(v.andel||'').replace(/\s+/g,''),v.notat].filter(Boolean).join(' '));
-const eier=v=>[v?.navn,v?.andel&&'siidaandel '+v.andel].filter(Boolean).join(', ');
+const eier=v=>[v?.andel&&'siidaandel '+v.andel,v?.navn].filter(Boolean).join(', ');
 // Ett dokument per merke: navn, siidaandel, notat og favoritt. Andre felt beholdes når ett endres.
 let lest=false;const ko={};
 function lagre(id,nytt){const jobb=async()=>{if(!lok&&!(db&&uid))throw Error('Kan ikke lagre her. Åpne siden mens du er innlogget i Claude, og prøv igjen.');if(!lok&&!lest)throw Error('Henter det du har lagret. Prøv igjen om litt.');
@@ -142,7 +193,7 @@ function favTall(){const n=Object.values(navn).filter(x=>x.fav).length;$('bfav')
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-fav]');if(!b)return;const id=+b.dataset.fav;b.disabled=true;
  try{await lagre(id,{fav:!navn[id]?.fav})}catch(x){meld(/^(Kan|Henter)/.test(x.message)?x.message:'Favoritten ble ikke lagret. Prøv igjen.')}
  document.querySelectorAll(`[data-fav="${id}"]`).forEach(k=>{k.disabled=false;k.setAttribute('aria-pressed',!!navn[id]?.fav)});if(st.fav){const v=vis;sok();vis=Math.max(v,24);tegn()}});
-$('bfav').onclick=()=>{const p=!st.fav;st={q:'',d:'',s:{},fav:p};$('q').value='';velg('');if(p&&innerWidth<900)$('ant').scrollIntoView({block:'start'})};
+$('bfav').onclick=()=>{if(st.fav){st.fav=false;st.l='';return sok()}st={q:'',d:'',s:{},fav:true,l:''};$('q').value='';velg('')};
 // --- dele navn som fil mellom telefoner (bare der navn lagres på enheten) ---
 const nd=$('ndlg'),flert=(n,a,b)=>n+' '+(n===1?a:b);
 const mine=()=>Object.entries(navn).filter(([,v])=>v.navn||v.andel);
@@ -180,13 +231,14 @@ function hentInn(tekst,f1,f2){const R=$('nres');let rader;try{rader=les(tekst)}c
   $('nangre').onclick=()=>{try{skriv(før);R.innerHTML='<p>Navnene er fjernet igjen.</p>'}catch{}}};
  if(!ulik.length)return inn();
  R.innerHTML=(nye.length||like?`<p><b>${flert(nye.length,'nytt navn','nye navn')}</b>${like?`, og ${like} du har fra før`:''}.</p>`:'')+`<p><b>${flert(ulik.length,'merke har','merker har')} andre opplysninger hos deg.</b> Dine beholdes hvis du ikke krysser av.</p><ul>${ulik.map((r,i)=>`<li><label class="kr"><input type="checkbox" data-i="${i}"><span>Merke ${E(r.m.nr)}: bytt <b>${E(eier(G(r)))}</b> med <b>${E(eier(r))}</b></span></label></li>`).join('')}</ul><button type="button" class="kn" id="nhent">Hent inn navnene</button>`;$('nhent').onclick=inn}
-const synlig=m=>!m.borte||!!navn[m.id];
-const iFav=m=>!st.fav||!!navn[m.id]?.fav;
-const kort=m=>`<article class="m"><button type="button" class="k" data-id="${m.id}"><span class="t"><b>${E(m.nr)}</b><span>${E(dnavn(m))}</span></span>${bilde(m)}${orer(m)}${eier(navn[m.id])?`<span class="navn">${[navn[m.id].navn,navn[m.id].andel&&'Siidaandel '+navn[m.id].andel].filter(Boolean).map(E).join('<br>')}</span>`:''}${m.borte?`<small class="ut">Ikke lenger i registeret fra ${dag(m.borte)}</small>`:m.ut?'<small class="ut">Merket er utgående</small>':''}</button><div class="bunn">${eierKnapp(m)}${stjerne(m.id)}</div></article>`;
+const synlig=m=>!m.borte||har(m.id);
+const iFav=m=>!st.fav||(st.l?!!liste()?.m.includes(m.id):!!navn[m.id]?.fav);
+const hode=m=>navn[m.id]?.andel?`<span class="hd"><b>${E(navn[m.id].andel)}</b><small>Merke ${E(m.nr)}</small></span>`:`<span class="hd"><b>Merke ${E(m.nr)}</b>${lok?'<small class="lgg" data-na>Legg til siidaandel</small>':''}</span>`;
+const kort=m=>`<article class="m"><button type="button" class="k" data-id="${m.id}"><span class="t">${hode(m)}<span>${E(dnavn(m))}</span></span>${bilde(m)}${orer(m)}${navn[m.id]?.navn?`<span class="navn">${E(navn[m.id].navn)}</span>`:''}${m.borte?`<small class="ut">Ikke lenger i registeret fra ${dag(m.borte)}</small>`:m.ut?'<small class="ut">Merket er utgående</small>':''}</button><div class="bunn">${eierKnapp(m)}${stjerne(m.id)}</div></article>`;
 // --- endringer i registeret. Loggen dekker alle versjoner, så ingen går glipp av noe selv om de hopper over en oppdatering ---
 const dag=d=>{const[y,m,t]=String(d).split('-').map(Number);return new Date(y,m-1,t).toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'})};
 const ider=l=>[...new Set([...l.endret.map(e=>e.id),...l.borte,...l.etter.map(e=>e[0])])],usett=()=>EN.logg.filter(l=>l.v>(sett??EN.versjon));
-const mineI=l=>ider(l).filter(i=>navn[i]),FN={nr:'Merkenummer',o:'Område',d:'Distrikt',ar:'Registrert',v:'Venstre øre',h:'Høyre øre'};
+const mineI=l=>ider(l).filter(har),FN={nr:'Merkenummer',o:'Område',d:'Distrikt',ar:'Registrert',v:'Venstre øre',h:'Høyre øre'};
 const FV=(k,v)=>k==='d'?(v==null?'uten distrikt':D[v]?.navn||v):k==='o'?O[v]||v:v===''||v==null?'ikke beskrevet':v;
 function hva(l,i){const e=l.endret.find(e=>e.id===i),ut=[];if(l.nye.includes(i))ut.push('<span>Nytt i registeret</span>');if(l.borte.includes(i))ut.push('<span>Ikke lenger i registeret</span>');
  if(e){for(const k in FN)if(e.f[k])ut.push(`<span>${FN[k]}: ${E(FV(k,e.f[k][0]))} → <b>${E(FV(k,e.f[k][1]))}</b></span>`);if(e.f.ut)ut.push(`<span>${e.f.ut[1]?'Merket er nå utgående':'Merket er ikke lenger utgående'}</span>`);
@@ -199,27 +251,39 @@ function stripe(){const b=$('reg'),u=usett(),n=new Set(u.flatMap(mineI)).size;b.
  b.innerHTML=n?`${n} av merkene dine ${n===1?'har en endring':'har endringer'} i registeret. <u>Se hva</u>`:u.length?`Registeret er endret: ${tall({nye:u.flatMap(l=>l.nye),endret:u.flatMap(l=>l.endret),borte:u.flatMap(l=>l.borte)})}. <u>Se hva</u>`:`${sjekket?'Sjekket mot registeret':'Merkene er fra'} ${dag(sjekket||EN.dato)}. <u>Endringer</u>`}
 const rad=(l,i,min)=>{const m=M.find(m=>m.id===i);return m?`<button type="button" class="en${min?' min':''}" data-m="${i}"><b>Merke ${E(m.nr)}</b> <small>${E(dnavn(m))}${eier(navn[i])?' · '+E(eier(navn[i])):''}</small>${hva(l,i)}</button>`:''};
 $('reg').onclick=()=>{const u=usett(),L=[...EN.logg].reverse(),mi=L.flatMap(l=>mineI(l).map(i=>rad(l,i,u.includes(l))));
- $('einn').innerHTML=(mi.length?`<h3>Dine merker</h3><p>Merker du har navn, notat eller favoritt på. Det du har lagret, er beholdt.</p>${mi.join('')}`:'')+(L.length?'<h3>Alle endringer</h3>'+L.map((l,n)=>`<details${n===0&&!mi.length?' open':''}><summary>${dag(l.dato)}: ${tall(l)}</summary>${[...ider(l),...l.nye].map(i=>rad(l,i)).join('')}</details>`).join(''):`<p>Ingen endringer siden appen ble laget ${dag('2027-01-01')}.</p>`)+'<p>Registeret viser ikke eierskifter åpent. Sjekk i Mearka hvis du er usikker på hvem som eier et merke.</p>';
+ $('einn').innerHTML=(mi.length?`<h3>Dine merker</h3><p>Merker du har navn, notat eller favoritt på, eller har i en liste. Det du har lagret, er beholdt.</p>${mi.join('')}`:'')+(L.length?'<h3>Alle endringer</h3>'+L.map((l,n)=>`<details${n===0&&!mi.length?' open':''}><summary>${dag(l.dato)}: ${tall(l)}</summary>${[...ider(l),...l.nye].map(i=>rad(l,i)).join('')}</details>`).join(''):`<p>Ingen endringer siden appen ble laget ${dag('2027-01-01')}.</p>`)+'<p>Registeret viser ikke eierskifter åpent. Sjekk i Mearka hvis du er usikker på hvem som eier et merke.</p>';
  sett=EN.versjon;try{localStorage.setItem(SE,sett)}catch{}$('edlg').showModal();$('edlg').scrollTop=0};
 $('elukk').onclick=()=>$('edlg').close();$('edlg').addEventListener('close',stripe);$('edlg').addEventListener('click',e=>{if(e.target===$('edlg'))return $('edlg').close();const b=e.target.closest('[data-m]');if(b){$('edlg').close();vismerke(+b.dataset.m)}});
-function tegn(){if(!M.length)return;stripe();const n=treff.length;
- favTall();$('ant').textContent=st.fav?(n?n+(n===1?' favoritt':' favoritter'):Object.values(navn).some(x=>x.fav)?'Ingen favoritter passer søket':'Ingen favoritter ennå. Trykk på stjernen ved et merke.'):n?n.toLocaleString('nb-NO')+(n===1?' merke':' merker'):'Ingen merker passer søket';
- $('liste').innerHTML=treff.slice(0,vis).map(kort).join('');merKnapp();$('null').hidden=!(st.q||st.d||st.fav||Object.keys(st.s).length)}
+const mini=(p,d)=>`<svg viewBox="${p<4?2110:0} 0 2110 1500" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`,formen=p=>S.find(x=>x.p==p&&x.k===st.s[p])?.f||'';
+function tegn(){if(!M.length)return;stripe();const n=treff.length,t=n.toLocaleString('nb-NO')+(n===1?' merke':' merker'),g=liste(),smal=document.body.classList.contains('uk');
+ favTall();$('ant').textContent=n||st.fav?t:'Ingen merker';
+ const F=[];if(st.fav)F.push(['fav',E(g?g.navn:'Favoritter')]);if(st.q.trim())F.push(['q','«'+E(st.q.trim())+'»']);if(st.d)F.push(['d',E(distNavn(st.d))]);Object.keys(st.s).forEach(p=>F.push([p,E(POS[p]),mini(p,formen(p))]));
+ $('filt').hidden=!F.length;$('filt').innerHTML=F.map(f=>`<button type="button" data-av="${f[0]}" aria-label="Fjern filteret ${f[1]}">${f[2]||''}<span>${f[1]}</span><b aria-hidden="true">×</b></button>`).join('');$('null').hidden=!F.length;
+ $('tomq').hidden=!st.q;document.body.classList.toggle('uk',!!(st.q.trim()||st.fav));document.body.classList.toggle('dv',!!st.d&&n>0);$('tilm').textContent='Vis '+t;if(smal&&!document.body.classList.contains('uk')&&K)setV(V);
+ const alene=F.length===1;$('tom').hidden=n>0;$('tom').textContent=n?'':st.fav&&alene?(g?`Listen er tom. Åpne et merke, og velg «${g.navn}» under Lister.`:'Du har ingen favoritter ennå. Trykk på stjernen ved et merke.'):F.length>1?'Ingen merker passer alle valgene. Ta bort ett av dem øverst, eller trykk «Nullstill».':'Sjekk skrivemåten, eller søk på bare en del av ordet.';
+ favPanel();$('liste').innerHTML=treff.slice(0,vis).map(kort).join('');merKnapp()}
+$('filt').onclick=e=>{const k=e.target.closest('[data-av]')?.dataset.av;if(!k)return;if(k==='d')return velg('');if(k==='q'){st.q='';$('q').value=''}else if(k==='fav'){st.fav=false;st.l=''}else delete st.s[k];sok()};
+$('tilm').onclick=tilListe;$('opp').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});addEventListener('scroll',()=>$('opp').hidden=scrollY<innerHeight*1.5,{passive:true});
 function merKnapp(){$('mer').hidden=treff.length<=vis;$('mer').textContent='Vis flere merker ('+(treff.length-vis).toLocaleString('nb-NO')+' igjen)'}
 $('mer').onclick=()=>{$('liste').insertAdjacentHTML('beforeend',treff.slice(vis,vis+24).map(kort).join(''));vis+=24;merKnapp()};
-let tq;$('q').oninput=()=>{st.q=$('q').value;clearTimeout(tq);tq=setTimeout(sok,120)};
+let tq;$('q').oninput=()=>{st.q=$('q').value;clearTimeout(tq);tq=setTimeout(sok,120)};$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};$('tomq').onclick=()=>{clearTimeout(tq);$('q').value=st.q='';sok();$('q').focus()};
 $('dsel').onchange=()=>velg($('dsel').value);
-$('null').onclick=()=>{st={q:'',d:'',s:{}};$('q').value='';velg('')};
+$('null').onclick=()=>{clearTimeout(tq);st={q:'',d:'',s:{},fav:false,l:''};$('q').value='';velg('');scrollTo(0,0)};
 // --- snittvelger ---
-$('bsnitt').onclick=()=>{const h=$('snitt').hidden=!$('snitt').hidden;$('bsnitt').setAttribute('aria-expanded',!h);former()};
-function former(){const n=Object.keys(st.s).length;$('bsnitt').textContent=n?`Snitt valgt: ${n}`:'Velg snitt på øret';
- if($('snitt').hidden||!M.length)return;
- $('pos').innerHTML=Object.keys(PL).map(p=>`<button type="button" data-p="${p}" class="${tab==p?'on':''}" style="left:${PL[p][0]}%;top:${PL[p][1]}%">${POS[p]}${st.s[p]?' ✓':''}</button>`).join('');
+const PO=[6,1,5,2,4,3],SO={6:'M700 0H2070V750H700z',5:'M0 0H700V1500H0z',4:'M700 750H2070V1500H700z',1:'M2150 0H3520V750H2150z',2:'M3520 0H4220V1500H3520z',3:'M2150 750H3520V1500H2150z'},HEL='M2070 80C1200-20 300 250 10 750c290 500 1190 770 2060 700zM2150 80c870-100 1770 170 2060 670-290 500-1190 770-2060 700z';
+$('bsnitt').onclick=()=>{former(1);$('snitt').showModal();$('snitt').scrollTop=0};$('slk').onclick=()=>$('snitt').close();$('snitt').addEventListener('click',e=>{if(e.target===$('snitt'))$('snitt').close()});
+$('svis').onclick=()=>{$('snitt').close();tilListe()};$('snull').onclick=()=>{st.s={};sok()};
+function former(vis_){const n=Object.keys(st.s).length;$('bsnitt').textContent=n?`Snitt valgt: ${n}`:'Velg snitt på øret';
+ if(!(vis_||$('snitt').open)||!M.length)return;
+ // Øret tegnes med alle valgte snitt: hvert snitt klipper bort sin del.
+ const V=Object.keys(st.s);$('ore').innerHTML=`<defs>${V.map(p=>`<clipPath id="kl${p}"><path clip-rule="evenodd" d="${p<4?'M0 0H2110V1500H0z':'M2110 0H4220V1500H2110z'}${formen(p)}"/></clipPath>`).join('')}<clipPath id="klh"><path d="${HEL}"/></clipPath></defs><path class="skar" d="${HEL}"/>${V.map(p=>`<g clip-path="url(#kl${p})">`).join('')}<path class="ear" d="${HEL}"/>${'</g>'.repeat(V.length)}<g clip-path="url(#klh)">${PO.map(p=>`<path class="sone${tab==p?' on':''}" data-so="${p}" d="${SO[p]}"/>`).join('')}</g>`;
+ $('pos').innerHTML='<small>Venstre øre</small><small>Høyre øre</small>'+PO.map(p=>`<button type="button" data-p="${p}" class="${tab==p?'on':''}" aria-pressed="${tab==p}" aria-label="${POS[p]}${st.s[p]?', snitt valgt':''}">${POS[p].replace(/^\S+ /,'').replace(/^./,c=>c.toUpperCase())}${st.s[p]?' ✓':''}</button>`).join('');
  const f=iTekst(),c={};M.forEach(m=>{const k=m.s[tab-1];if(k&&synlig(m)&&iFav(m)&&iDist(m)&&iSnitt(m,tab)&&f(m))c[k]=(c[k]||0)+1});
- const v=tab<4?'100%':'0%',top=$('former').scrollTop;
- $('former').innerHTML=S.filter(x=>x.p===tab&&(c[x.k]||st.s[tab]===x.k)).sort((a,b)=>(c[b.k]||0)-(c[a.k]||0)).map(x=>{const u=`url(data:image/png;base64,${x.b})`;
-  return `<button type="button" data-k="${E(x.k)}" aria-pressed="${st.s[tab]===x.k}" aria-label="Snittform ${E(x.k)}, ${c[x.k]||0} merker"><i style="-webkit-mask-image:${u};mask-image:${u};-webkit-mask-position:${v} 0;mask-position:${v} 0"></i>${c[x.k]||0} merker</button>`}).join('')||'<p>Ingen snitt her i dette utvalget.</p>';$('former').scrollTop=top}
-$('pos').onclick=e=>{const b=e.target.closest('[data-p]');if(b){tab=+b.dataset.p;$('former').scrollTop=0;former()}};
+ $('former').innerHTML=S.filter(x=>x.p===tab&&(c[x.k]||st.s[tab]===x.k)).sort((a,b)=>(c[b.k]||0)-(c[a.k]||0)).map(x=>{const v=st.s[tab]===x.k;
+  return `<button type="button" data-k="${E(x.k)}" aria-pressed="${v}" aria-label="Snittform ${E(x.k)}, ${flert(c[x.k]||0,'merke','merker')}"><svg viewBox="${tab<4?2100:0} -10 2120 1520" aria-hidden="true"><path class="skar" d="${HEL}"/><path class="ear" fill-rule="evenodd" d="${x.f}"/></svg>${v?'✓ Valgt':flert(c[x.k]||0,'merke','merker')}</button>`}).join('');
+ $('fhj').textContent=!$('former').innerHTML?'Ingen av merkene i utvalget har snitt her.':st.s[tab]?'Trykk på det valgte snittet igjen for å fjerne det.':'Velg formen som ligner.';
+ $('snull').disabled=!n;$('svis').textContent=`Vis ${flert(treff.length.toLocaleString('nb-NO'),'merke','merker').replace(/^1 merker$/,'1 merke')}`}
+const bytt=p=>{tab=+p;former()};$('pos').onclick=e=>{const b=e.target.closest('[data-p]');if(b)bytt(b.dataset.p)};$('ore').onclick=e=>{const p=e.target.dataset?.so;if(p)bytt(p)};
 $('former').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;if(st.s[tab]===b.dataset.k)delete st.s[tab];else st.s[tab]=b.dataset.k;sok()};
 // --- kart ---
 let V=[0,0,1,1],hele=V,an=0;const svg=$('svg');
@@ -251,7 +315,7 @@ for(const t of['pointerup','pointercancel','pointerleave'])svg.addEventListener(
 svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&V[2]>=hele[2]*.98&&e.deltaY>0)return;if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const c=P(e);setV(zoom(e.deltaY<0?.85:1.18,c[0],c[1]))},{passive:false});
 svg.addEventListener('click',e=>{const v=e.target.dataset?.v;if(v&&!fl)velg(st.d===v?'':v)});
 svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.v){e.preventDefault();velg(e.target.dataset.v)}});
-function velg(v){st.d=v;$('dsel').value=v.startsWith('x')?'':v;markert();
+function velg(v){st.d=v;$('dsel').value=v.startsWith('x')?'':v;markert();distStjerne();
  if(K){const g=K.d.filter(d=>d.v===(NY.includes(+v)?'k16':v));if(v===''||v==='ingen')fly(hele);else if(v==='7')fly(klem([K.troll[0]-120,K.troll[1]-140,240,240*K.h/K.w]));else if(g.length){const b=g[0].bb,w=Math.max(b[2]-b[0],(b[3]-b[1])*K.w/K.h,60)*1.5;fly(klem([(b[0]+b[2]-w)/2,(b[1]+b[3]-w*K.h/K.w)/2,w,w*K.h/K.w]))}}
  sok()}
 function markert(){const k=NY.includes(+st.d)?'k16':st.d;svg.querySelectorAll('.di').forEach(p=>p.classList.toggle('on',p.dataset.v===k&&k!==''));
@@ -259,23 +323,32 @@ function markert(){const k=NY.includes(+st.d)?'k16':st.d;svg.querySelectorAll('.
  if(k==='k16'){b.innerHTML=`<h2>${st.d==='k16'?'Karasjok vest, tidligere distrikt 16':E(D[st.d].navn)}</h2><p>Distrikt 16 ble delt 1. april 2026. Kartet har ikke de nye grensene ennå, så velg distrikt her.</p><div class="chips">${NY.map(i=>`<button type="button" data-v="${i}" aria-pressed="${st.d==i}">${E(D[i].navn.replace(/^\S+ /,''))}</button>`).join('')}</div>`;return}
  const d=K.d.find(d=>d.v===st.d);
  b.innerHTML=st.d==='ingen'?'<h2>Uten distrikt</h2><p>Registeret oppgir ikke distrikt for disse merkene.</p>':st.d.startsWith('x')?`<h2>${E(d.navn)}</h2><p>Registeret har ingen merker på dette området.</p>`:`<h2>${E(D[st.d].navn)}</h2><p>${E(D[st.d].o)}${st.d==='7'?'. Plasseringen i kartet er omtrentlig.':''}</p>`}
+function distStjerne(){const h=$('valgt').querySelector('h2');if(!h||!lok||!st.d||st.d.startsWith('x')||st.d==='ingen')return;const p=LI.d.includes(st.d),t=document.createElement('div');t.className='to';h.replaceWith(t);t.append(h);t.insertAdjacentHTML('beforeend',`<button type="button" class="std" id="std" aria-pressed="${p}" aria-label="Favorittdistrikt">${STJ}Favoritt</button>`);
+ $('std').onclick=()=>{const p=LI.d.includes(st.d);if(!skrivLi({...LI,d:p?LI.d.filter(v=>v!==st.d):[...LI.d,st.d]}))return;$('std').setAttribute('aria-pressed',!p);distValg();meld(p?'Distriktet er tatt bort fra Favoritter.':'Distriktet ligger nå under Favoritter.')}}
 $('valgt').onclick=e=>{const v=e.target.dataset.v;if(v)velg(st.d===v?'k16':v)};
 // --- ett merke ---
 const dlg=$('dlg');
-function vismerke(id,felt){const m=M.find(m=>m.id===id);if(!m)return;open=id;const n=navn[id]||{};
- dlg.innerHTML=`<div class="to"><h2 id="dt">Merke ${E(m.nr)}</h2><button type="button" class="x" id="lukk" aria-label="Lukk">×</button></div>${bilde(m)}${orer(m)}
- <dl><dt>Distrikt</dt><dd>${E(dnavn(m))}</dd><dt>Område</dt><dd>${E(O[m.o]||'Ikke oppgitt')}</dd><dt>Registrert</dt><dd>${E(m.ar)}</dd>${m.borte?`<dt>Status</dt><dd>Ikke lenger i registeret fra ${dag(m.borte)}</dd>`:m.ut?'<dt>Status</dt><dd>Merket er utgående</dd>':''}</dl>${historie(m)}${stjerne(id)}
+function vismerke(id,felt){const m=M.find(m=>m.id===id);if(!m)return;if(dlg.open&&open!==id)rest();open=id;const n=navn[id]||{};
+ dlg.innerHTML=`<div class="to"><h2 id="dt"></h2><button type="button" class="x" id="lukk" aria-label="Lukk">×</button></div>${bilde(m)}${orer(m)}
+ <dl><dt>Distrikt</dt><dd>${E(dnavn(m))}</dd><dt>Område</dt><dd>${E(O[m.o]||'Ikke oppgitt')}</dd><dt>Registrert</dt><dd>${E(m.ar)}</dd>${m.borte?`<dt>Status</dt><dd>Ikke lenger i registeret fra ${dag(m.borte)}</dd>`:m.ut?'<dt>Status</dt><dd>Merket er utgående</dd>':''}</dl>${historie(m)}${stjerne(id)}${lok?'<section class="lis" id="lis"></section>':''}
  <section class="eier" id="eier"><h3>Se eier</h3>${klar()?`<p>Mearka åpner merke ${E(m.nr)}. Trykk «Logg inn for å se mer» og bruk BankID, så kommer du tilbake til det samme merket.</p><a data-mearka href="${lenke(m)}" target="_blank" rel="noopener">Se eier av merke ${E(m.nr)}</a><p>Får du en feilmelding? <a class="l" data-mearka href="${MEARKA}/app" target="_blank" rel="noopener">Åpne Mearka</a>, vent til siden vises, og prøv igjen.</p>`:`<p>Første gang må Mearka åpnes én gang på denne enheten. Senere går «Se eier» rett til merket.</p><a data-mearka href="${MEARKA}/app" target="_blank" rel="noopener">1. Åpne Mearka, og kom tilbake hit</a><a data-mearka href="${lenke(m)}" target="_blank" rel="noopener">2. Se eier av merke ${E(m.nr)}</a><p>I steg 2 trykker du «Logg inn for å se mer» og bruker BankID. Da kommer du tilbake til det samme merket.</p>`}<p>Du må være registrert reineier eller ha fått tilgang, og du trenger dekning.</p></section>
- <form id="nf"><label>Eier<input id="nn" maxlength="120" autocomplete="off" value="${E(felt?felt[0]:n.navn)}"></label><label>Siidaandel<input id="na" maxlength="30" autocomplete="off" autocapitalize="characters" value="${E(felt?felt[2]:n.andel)}"></label><label>Notat<input id="nt" maxlength="400" autocomplete="off" value="${E(felt?felt[1]:n.notat)}"></label><button id="nb">Lagre</button><button type="button" id="nett" hidden>Send navnet</button><p id="ns" role="status">Bare du ser det du skriver her. Eier og siidaandel finner du i Mearka etter innlogging, og du kan søke på dem her.</p></form>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelectorAll('[data-gaa]').forEach(b=>b.onclick=()=>vismerke(+b.dataset.gaa));$('lukk').onclick=()=>dlg.close();const ett=()=>{$('nett').hidden=!lok||!eier(navn[id]);$('nett').textContent='Send navnet'};ett();$('nett').onclick=()=>sendTekst([linje(m,navn[id])],$('nett'));
+ <form id="nf"><label>Siidaandel<input id="na" placeholder="For eksempel VJ53" maxlength="30" autocomplete="off" autocapitalize="characters" value="${E(felt?felt[2]:n.andel)}"></label><label>Eier<input id="nn" maxlength="120" autocomplete="off" value="${E(felt?felt[0]:n.navn)}"></label><label>Notat<input id="nt" maxlength="400" autocomplete="off" value="${E(felt?felt[1]:n.notat)}"></label><button id="nb">Lagre</button><button type="button" id="nett" hidden>Send navnet</button><p id="ns" role="status">Bare du ser det du skriver her. Eier og siidaandel finner du i Mearka etter innlogging, og du kan søke på dem her.</p></form>`;
+ const tit=()=>{const a=navn[id]?.andel;$('dt').innerHTML=a?`${E(a)}<small>Merke ${E(m.nr)}</small>`:`Merke ${E(m.nr)}`};tit();listeValg(id);if(!dlg.open)dlg.showModal();else if(!sprang&&history.state?.d==='dlg')hs('replaceState',{...history.state,m:id});dlg.scrollTop=0;dlg.querySelectorAll('[data-gaa]').forEach(b=>b.onclick=()=>vismerke(+b.dataset.gaa));$('lukk').onclick=()=>dlg.close();const ett=()=>{$('nett').hidden=!lok||!eier(navn[id]);$('nett').textContent='Send navnet'};ett();$('nett').onclick=()=>sendTekst([linje(m,navn[id])],$('nett'));
  $('nf').onsubmit=async e=>{e.preventDefault();const s=$('ns'),a=$('nn').value.trim(),t=$('nt').value.trim(),sa=$('na').value.trim();
-  $('nb').disabled=true;s.textContent='Lagrer …';try{await lagre(id,{navn:a,andel:sa,notat:t});ett();s.textContent=a||t||sa?'Lagret.':'Fjernet.';if(st.q)sok();else tegn()}catch(x){s.textContent=/^(Kan|Henter)/.test(x.message)?x.message:'Lagringen mislyktes. Prøv igjen.'}$('nb').disabled=false}}
-$('liste').onclick=e=>{const b=e.target.closest('[data-id]');if(b)return vismerke(+b.dataset.id);const o=e.target.closest('[data-eier]');if(o){vismerke(+o.dataset.eier);$('eier').scrollIntoView({block:'center'})}};
-dlg.addEventListener('close',()=>open=null);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  $('nb').disabled=true;s.textContent='Lagrer …';try{await lagre(id,{navn:a,andel:sa,notat:t});ett();tit();s.textContent=a||t||sa?'Lagret.':'Fjernet.';if(st.q)sok();else tegn()}catch(x){s.textContent=/^(Kan|Henter)/.test(x.message)?x.message:'Lagringen mislyktes. Prøv igjen.'}$('nb').disabled=false}}
+function listeValg(id){const B=$('lis');if(!B)return;B.innerHTML=`<h3>Lister</h3><div class="chips">${LI.l.map(l=>`<button type="button" data-l="${E(l.id)}" aria-pressed="${l.m.includes(id)}">${l.m.includes(id)?'✓ ':''}${E(l.navn)}</button>`).join('')}<button type="button" id="dny">+ Ny liste</button></div>${nyForm('dform','Legg til')}`;
+ const etter=()=>{listeValg(id);if(st.fav){const v=vis;sok();vis=Math.max(v,24);tegn()}};
+ B.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(iListe(b.dataset.l,id))etter()});$('dny').onclick=()=>{$('dform').hidden=false;$('dform').querySelector('input').focus()};
+ $('dform').onsubmit=e=>{e.preventDefault();const l=nyListe(e.target.querySelector('input').value,[id]);if(!l)return;if(!LI.l.find(x=>x.id===l).m.includes(id))iListe(l,id);etter()}}
+// Tekst som er skrevet, men ikke lagret, lagres når vinduet lukkes. Tømte felt fjernes bare med Lagre-knappen.
+function rest(){const id=open;if(!lok||!id||!$('nn'))return;const g=navn[id]||{},v={navn:$('nn').value.trim(),andel:$('na').value.trim(),notat:$('nt').value.trim()},k=Object.keys(v);
+ if(k.every(x=>v[x]===(g[x]||''))||k.some(x=>!v[x]&&g[x]))return;lagre(id,v).then(()=>{if(st.q)sok();else tegn();meld('Det du skrev, er lagret.')}).catch(()=>meld('Lagringen mislyktes. Prøv igjen.'))}
+$('liste').onclick=e=>{const b=e.target.closest('[data-id]');if(b){vismerke(+b.dataset.id);if(e.target.closest('[data-na]')){$('na').scrollIntoView({block:'center'});$('na').focus({preventScroll:true})}return}const o=e.target.closest('[data-eier]');if(o){vismerke(+o.dataset.eier);$('eier').scrollIntoView({block:'center'})}};
+dlg.addEventListener('close',()=>{if(dlg.open)return;rest();open=null});dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 // --- oppstart ---
 async function hent(u,tot){const inn=document.getElementById('fil-'+u);if(inn)return JSON.parse(inn.textContent);const r=await fetch(u,u==='sjekket.json'?{cache:'no-store'}:{});if(!r.ok)throw Error(u);if(!tot||!r.body)return r.json();const rd=r.body.getReader(),c=[];let n=0;
  for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;$('lp').value=Math.min(1,n/tot);$('lt').textContent=`Henter merkene … ${(n/1e6).toFixed(1).replace('.',',')} MB`}return JSON.parse(await new Blob(c).text())}
-async function start(gml){
+async function start(gml){if(!window.claude?.use)LI=lesLi();
  try{const mp=hent('merker.json',2954381),sp=hent('snitt.json');sp.catch(()=>{});mp.catch(()=>{});K=await hent('kart.json');
   K.omr.forEach(o=>{O[o.id]=o.navn;o.d.forEach(d=>D[d.id]={navn:d.navn,o:o.navn})});
   NY=NY.filter(i=>D[i]);K.d.forEach(d=>{if(d.d&&!D[d.d])d.d=null;const r=d.navn.match(/^(\w+)-/);d.nr=d.d?(D[d.d].navn.match(/^\S+ (\S+)/)||[])[1]||'':r?r[1]:'';d.v=d.d?String(d.d):d.k==='ZS'?'k16':'x'+d.k;d.navn=d.d?D[d.d].navn:d.k==='ZS'?'Karasjok vest, tidligere distrikt 16':d.navn.replace(/^\w+-/,'')});
@@ -286,9 +359,9 @@ async function start(gml){
   hent('sjekket.json').then(x=>{if(/^\d{4}-\d\d-\d\d$/.test(x.dato)){sjekket=x.dato;try{localStorage.setItem(SE+'-dato',sjekket)}catch{}stripe()}}).catch(()=>{});
   M.forEach(m=>{const d=D[m.d];m.f=fold([d?d.navn:'uten distrikt',O[m.o],m.v,m.h].join(' '));m.dn=d?(d.navn.match(/\d+/g)||[]):[]});
   $('last').hidden=true;
-  if(gml?.st){st=gml.st;$('q').value=st.q}velg(st.d);if(gml?.open)vismerke(gml.open,gml.felt)
+  if(gml?.st||hist0){st=norm(gml?.st||hist0);if(st.l&&!LI.l.some(l=>l.id===st.l))st.l='';$('q').value=st.q}velg(st.d);if(gml?.open)vismerke(gml.open,gml.felt)
  }catch(x){console.error(x);$('lt').textContent='Merkene kunne ikke hentes. Last siden på nytt.';$('lp').hidden=true}
- try{const c=window.claude;if(!c?.use){lok=true;$('bdel').hidden=false;$('hvor').textContent='Navn og favoritter lagres bare på denne enheten. Navn kan du sende til andre med «Del navn».';navn=JSON.parse(localStorage.getItem(LS)||'{}');Object.values(navn).forEach(v=>v.f=egenF(v));if(M.length)tegn();return}const[u,b]=await Promise.all([c.use('user'),c.use('db')]);uid=u&&await u.id();db=b;
+ try{const c=window.claude;if(!c?.use){lok=true;LI=lesLi();distValg();$('bdel').hidden=false;$('hvor').textContent='Navn, favoritter og lister lagres bare på denne enheten. Navn kan du sende til andre med «Del navn».';navn=JSON.parse(localStorage.getItem(LS)||'{}');Object.values(navn).forEach(v=>v.f=egenF(v));if(M.length){if(st.l&&!liste())st.l='';velg(st.d)}return}const[u,b]=await Promise.all([c.use('user'),c.use('db')]);uid=u&&await u.id();db=b;
   if(db&&uid)db.collection('data/users/'+uid).onSnapshot(s=>{if(s.metadata?.fromCache!==true)lest=true;navn={};s.docs.forEach(d=>{const v=d.data();navn[d.id]={navn:v.navn||'',andel:v.andel||'',notat:v.notat||'',fav:!!v.fav,f:egenF(v)}});if(M.length){if(st.q||st.fav){const v=vis;sok();vis=Math.max(v,24)}tegn();if(open&&dlg.open&&document.activeElement?.form!==$('nf')&&!$('nn').value&&!$('nt').value&&!$('na').value&&navn[open]){$('na').value=navn[open].andel;$('nn').value=navn[open].navn;$('nt').value=navn[open].notat}}},()=>{})}catch(x){console.error(x)}}
 addEventListener('resize',()=>K&&setV(V));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,open,felt:open&&$('nn')?[$('nn').value,$('nt').value,$('na').value]:null}));

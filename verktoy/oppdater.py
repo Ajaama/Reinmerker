@@ -10,7 +10,8 @@ Krever: pillow numpy scikit-image. Merker slettes aldri: fjernede merker flyttes
 """
 import argparse, base64, collections, datetime, hashlib, io, json, os, re, sys, urllib.request
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
+from skimage.filters import gaussian
 from skimage.measure import find_contours, approximate_polygon
 
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -53,10 +54,24 @@ def tegning(b):
     if not cs or np.minimum(r, a).sum() / np.maximum(r, a).sum() < .985: raise Stopp('en tegning ble ikke lik originalen')
     return ut
 
-def strek(b):
-    L = Image.open(io.BytesIO(base64.b64decode(b))).convert('L').filter(ImageFilter.MinFilter(3))
-    p = Image.frombytes('P', L.size, L.point([1] * 170 + [0] * 86).tobytes()); p.putpalette([0, 0, 0] * 2)
-    o = io.BytesIO(); p.save(o, 'PNG', bits=1, transparency=bytes([0, 255]), optimize=True); return base64.b64encode(o.getvalue()).decode()
+def form(b, pos):
+    """Fylt øre med snittet skåret ut. I registerets bilde er selve øret gjennomsiktig, og kantlinjen ligger halvt innenfor."""
+    B = np.array(Image.open(io.BytesIO(base64.b64decode(b))).convert('RGBA')).astype(float)
+    if B.shape[:2] != (150, 422): raise Stopp(f'uventet størrelse på snittbilde {B.shape}')
+    a = np.where(B[..., 3] == 0, 1, np.where(B[..., 0] < 200, .5, 0))
+    a[:, 206:217] = np.where(B[:, 206:217, 3] == 0, 1, 0)  # streken mellom ørene
+    a = a[:, 211:] if pos < 4 else a[:, :211]; x0 = 211 if pos < 4 else 0
+    if not .2 < a.mean() < .95: raise Stopp('snittbildet har ikke et fylt øre')
+    G = gaussian(np.pad(a, 3), .6); ut = ''; im = Image.new('1', (844, 600)); im = np.array(im)
+    for c in find_contours(G, .5):
+        q = [(round((x - 2.5 + x0) * 10), round((y - 2.5) * 10)) for y, x in approximate_polygon(c, .42)][:-1]
+        if len(q) < 3 or abs(sum(q[k - 1][0] * q[k][1] - q[k][0] * q[k - 1][1] for k in range(len(q)))) < 1200: continue
+        ut += f'M{q[0][0]} {q[0][1]}l' + ' '.join(f'{u - x} {v - y}' for (x, y), (u, v) in zip(q, q[1:])).replace(' -', '-') + 'z'
+        lag = Image.new('1', (844, 600)); ImageDraw.Draw(lag).polygon([((u - x0 * 10) * .4, v * .4) for u, v in q], fill=1); im ^= np.array(lag)
+    r = np.array(Image.fromarray(im).convert('L').resize((211, 150), Image.BOX)).astype(float) / 255
+    form.iou = np.minimum(r, a).sum() / np.maximum(r, a).sum()
+    if form.iou < .985: raise Stopp('en snittform ble ikke lik originalen')
+    return ut
 
 def sett_versjon():
     """Ny versjon i sw.js når en fil i appen er endret, slik at telefonene henter den."""
@@ -114,7 +129,7 @@ def kjor(a):
         for i in nye: arkiv.pop(i, None)
         for i in borte: arkiv[i] = {**G0[i], 'borte': dato}
         E = {'versjon': v, 'dato': dato, 'logg': E['logg'] + [{'v': v, 'dato': dato, 'nye': nye, 'endret': endret, 'borte': borte, 'etter': etter}], 'arkiv': sorted(arkiv.values(), key=lambda m: m['id'])}
-        sn = [{'p': x['posisjon'], 'k': x['bokstavkombinasjon'], 'n': bruk[x['posisjon'], x['bokstavkombinasjon']], 'b': strek(x['bilde'])} for x in S if bruk[x['posisjon'], x['bokstavkombinasjon']]]
+        sn = [{'p': x['posisjon'], 'k': x['bokstavkombinasjon'], 'n': bruk[x['posisjon'], x['bokstavkombinasjon']], 'f': form(x['bilde'], x['posisjon'])} for x in S if bruk[x['posisjon'], x['bokstavkombinasjon']]]
         if len({(x['p'], x['k']) for x in sn}) < len(sn0) * .9: raise Stopp('mange snittformer mangler')
         sn.sort(key=lambda x: (x['p'], -x['n']))
         skriv |= {'merker.json': rader(ny), 'snitt.json': json.dumps(sn, separators=(',', ':')), 'endringer.json': json.dumps(E, ensure_ascii=False, separators=(',', ':')), 'verktoy/bildesummer.json': json.dumps({str(i): H[i] for i in sorted(H)}, indent=0)}
