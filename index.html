@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reinmerker</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="theme-color" content="#1746a8"><meta name="apple-mobile-web-app-title" content="Reinmerker">
+<meta name="claude:search" content="Søkbar oversikt over registrerte reinmerker i Norge. Man søker på distrikt, merkenummer, snitt eller egne navnenotater, eller trykker på et reinbeitedistrikt i kartet, og ser hvert merke tegnet stort med snittene for venstre og høyre øre. Et merkeregister, oppslagsverk og kart i blått og hvitt.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1526);--ink:light-dark(#14203a,#eaf0fb);--dim:light-dark(#55617a,#a7b4cd);--band:light-dark(#1746a8,#12306f);--panel:light-dark(#eaf0fb,#14213b);--line:light-dark(#c9d5ec,#2b3d61);--ear:light-dark(#4a3426,#d9b694);--red:light-dark(#cc2431,#ff6b70);--sea:light-dark(#d5e2f7,#0f1d38);--land:light-dark(#f7f9fd,#1a2947);--dist:light-dark(#7fa1e0,#3c5fa8);--edge:light-dark(#fff,#0c1526)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{background:var(--band);color:#fff;padding:20px 16px 18px}
+.in{max-width:1240px;margin:auto}
+h1{font-size:36px;font-weight:700}
+#q{width:100%;height:52px;margin-top:14px;border:0;border-radius:10px;padding:0 16px;background:#fff;color:#14203a;font-size:18px}
+#q::placeholder{color:#5b6781}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fil select,.fil button{flex:1 1 150px;height:46px;border-radius:10px;border:1.5px solid #ffffff80;background:transparent;color:#fff;padding:0 12px;text-align:left}
+.fil option,.fil optgroup{color:#14203a;background:#fff}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#kart{position:sticky;top:16px;align-self:start}#svg{height:min(72vh,660px)!important}}
+#boks{position:relative;border-radius:12px;overflow:hidden;background:var(--sea)}
+#svg{display:block;width:100%;height:58vh;max-height:520px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.land{fill:var(--land);stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.di{fill:var(--dist);stroke:var(--edge);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+.di:hover{opacity:.8}.di.on{fill:var(--red)}.di.tom{opacity:.45}
+.di:focus{outline:0}.di:focus-visible{outline:0;stroke:var(--ink);stroke-width:3}
+#svg text{pointer-events:none;font-weight:700;paint-order:stroke;fill:var(--ink);stroke:var(--land);text-anchor:middle}
+.by{opacity:.75}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.zoom button,.x{width:44px;border:0;border-radius:10px;background:var(--bg);font-size:22px;box-shadow:0 1px 5px #0003}
+#valgt{min-height:48px;padding:10px 0 0}
+#valgt h2{font-size:22px}#valgt p{margin:4px 0;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{border:1.5px solid var(--line);background:var(--bg);border-radius:22px;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#14060a)}
+#ant{scroll-margin-top:12px;font-size:24px;margin:0 0 12px}
+#snitt{background:var(--panel);border-radius:12px;padding:14px;margin-bottom:16px}
+#snitt p{margin:0 0 10px}
+.ore{position:relative;max-width:520px;margin:auto}
+.ore svg{display:block;width:100%}
+.ore button{position:absolute;width:30%;height:36%;min-height:44px;border:2px dashed var(--red);border-radius:10px;background:light-dark(#ffffffd9,#0c1526d9);font-size:13px;line-height:1.15;padding:2px}
+.ore button.on{background:var(--red);color:light-dark(#fff,#14060a);border-style:solid}
+#former{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:12px;max-height:330px;overflow:auto}
+#former button{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px;font-size:14px}
+#former button[aria-pressed=true]{border:3px solid var(--red)}
+#former i{display:block;aspect-ratio:211/150;background:var(--ink);-webkit-mask-size:200% 100%;mask-size:200% 100%}
+#liste{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.m{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}.k{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;text-align:left;border:0;background:none;padding:14px}.k:focus-visible{outline-offset:-4px}.e{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;border:0;border-top:1.5px solid var(--line);background:none;font-weight:700;color:light-dark(#1746a8,#9dbcff)}.e:hover{background:var(--panel)}.fil button[aria-pressed=true]{background:#fff;color:#14203a;font-weight:700}.bunn{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--line)}.bunn .e{border:0}.bunn .e+.e{border-left:1.5px solid var(--line)}.st svg{width:22px;height:22px;margin-right:7px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.st[aria-pressed=true]{color:var(--red)}.st[aria-pressed=true] svg{fill:currentColor}dialog .st{width:100%;margin-bottom:14px;border:1.5px solid var(--dist);border-radius:10px;margin-top:14px}#mld{position:fixed;left:16px;right:16px;bottom:20px;z-index:9;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 16px}.eier{background:var(--panel);border-radius:12px;padding:14px;margin:0 0 14px}.eier h3{font-size:20px}.eier p{margin:6px 0 10px;font-size:15px}.eier a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 12px;border-radius:10px;margin-top:8px;font-weight:700;text-decoration:none;background:var(--band);color:#fff}.eier .l{display:inline;padding:0;margin:0;min-height:0;background:none;color:inherit;text-decoration:underline}.eier a+a{background:none;color:inherit;border:1.5px solid var(--dist)}
+.m:hover{border-color:var(--dist)}
+.m .t,.to{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.m b{font:700 22px "Familjen Grotesk",sans-serif}.m .t span{color:var(--dim);font-size:14px;text-align:right}
+.bilde{display:block;width:100%;height:auto;margin:10px 0 8px;fill:var(--ear)}
+.orer{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15px;line-height:1.35}
+.orer small{display:block;color:var(--dim);font-size:13px}
+.navn{display:block;margin-top:8px;font-weight:700;color:var(--red)}
+.ut{color:var(--red)!important}
+#mer{display:block;width:100%;margin-top:16px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700}
+#last{padding:30px 0}progress{width:100%;height:14px;accent-color:var(--band)}
+dialog{width:min(900px,100%);max-width:100%;max-height:96dvh;border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(--ink);margin:auto}
+dialog::backdrop{background:#0a1224b0}
+dialog h2{font-size:30px}dialog .orer{font-size:18px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0}dt{color:var(--dim)}dd{margin:0}
+form{background:var(--panel);border-radius:12px;padding:14px;display:grid;gap:10px}
+form input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
+form button{border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700}
+form p{margin:0;font-size:14px;color:var(--dim)}
+footer{background:var(--panel);padding:24px 16px;font-size:15px}footer p{max-width:70ch;margin:0 0 10px}a{color:inherit}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="in"><h1>Reinmerker</h1>
+<input id="q" type="search" autocomplete="off" aria-label="Søk" placeholder="Distrikt, navn, nummer, snitt">
+<div class="fil"><select id="dsel" aria-label="Distrikt"><option value="">Alle distrikter</option></select>
+<button id="bsnitt" type="button" aria-expanded="false" aria-controls="snitt">Velg snitt på øret</button>
+<button id="bfav" type="button" aria-pressed="false">Favoritter</button>
+<button id="null" type="button" hidden>Nullstill</button></div></div></header>
+<main><section id="kart" aria-label="Kart over reinbeitedistrikter"><div id="boks"><svg id="svg" role="group" aria-label="Trykk på et distrikt"></svg>
+<div class="zoom"><button type="button" data-z="1" aria-label="Zoom inn">+</button><button type="button" data-z="-1" aria-label="Zoom ut">−</button><button type="button" data-z="0" aria-label="Vis hele kartet">⤢</button></div></div>
+<div id="valgt" aria-live="polite"><p>Trykk på et distrikt i kartet for å se merkene der.</p></div></section>
+<section aria-label="Merker"><div id="snitt" hidden><p>Trykk der snittet sitter, og velg formen som ligner.</p>
+<div class="ore"><svg viewBox="0 0 422 150" aria-hidden="true"><path fill="var(--ear)" d="M207 8C120-2 30 25 1 75c29 50 119 77 206 70zM215 8c87-10 177 17 206 67-29 50-119 77-206 70z"/></svg><span id="pos"></span></div><div id="former"></div></div>
+<h2 id="ant" aria-live="polite"></h2><div id="last"><p id="lt">Henter merkene …</p><progress id="lp" max="1" value="0"></progress></div>
+<div id="liste"></div><button id="mer" type="button" hidden></button></section></main>
+<footer><div class="in"><p>Merker, tegninger og snitt er hentet 1. januar 2027 fra <a href="https://reinmerker-innsyn.landbruksdirektoratet.no">Mearka</a>, det offisielle merkeregisteret hos Landbruksdirektoratet. Tegningene er gjort om til vektorgrafikk for å være skarpe i alle størrelser. Distriktsgrensene er fra NIBIO.</p>
+<p>Registeret viser eiernavn bare etter innlogging med ID-porten. Navn du søker på her, er de du har lagt inn selv. <span id="off"></span> <span id="hvor">Navn og favoritter er bare synlige for deg.</span></p>
+<p>Siden er en kopi og kan være utdatert. Sjekk Mearka når det er viktig at opplysningene er riktige.</p></div></footer>
+<div id="mld" role="status" hidden></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fold=s=>String(s??'').toLowerCase().replace(/ŋ/g,'n').replace(/đ/g,'d').replace(/ŧ/g,'t').replace(/ø/g,'o').replace(/æ/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const SYN={fremre:['ovddal','avtel'],bakre:['manil','manjil','mannjil','minngeld','minnjel'],hull:['raigi','raejkie']};
+const POS={6:'Venstre, fremre kant',1:'Høyre, fremre kant',5:'Venstre spiss',2:'Høyre spiss',4:'Venstre, bakre kant',3:'Høyre, bakre kant'};
+const PL={6:[19,0],1:[51,0],5:[0,32],2:[70,32],4:[19,64],3:[51,64]};
+const NY=[301,302,303,304,305,306,307,308,309];
+let lok=false;const LS='reinmerker-navn';
+let M=[],S=[],K=null,D={},O={},navn={},db=null,uid=null,vis=24,treff=[],open=null,tab=6;
+let st={q:'',d:'',s:{}};
+// --- søk ---
+const ids=()=>st.d==='k16'?NY:st.d===''||st.d==='ingen'||st.d.startsWith('x')?null:[+st.d];
+const iDist=m=>st.d===''||(st.d==='ingen'?m.d==null:st.d.startsWith('x')?false:ids().includes(m.d));
+const iSnitt=(m,u)=>Object.keys(st.s).every(p=>p==u||m.s[p-1]===st.s[p]);
+function iTekst(){const t=fold(st.q).split(/[\s,;]+/).filter(Boolean);
+ return m=>t.every(w=>/^\d+$/.test(w)?String(m.nr)===w||m.dn.includes(w):(SYN[w]||[w]).some(x=>m.f.includes(x)||(navn[m.id]&&navn[m.id].f.includes(x))))}
+function sok(){vis=24;const f=iTekst(),q=st.q.trim();treff=M.filter(m=>iFav(m)&&iDist(m)&&iSnitt(m)&&f(m));
+ if(/^\d+$/.test(q))treff.sort((a,b)=>(b.nr==q)-(a.nr==q));tegn();former()}
+const bilde=m=>`<svg class="bilde" viewBox="-20 -10 4260 1520" role="img" aria-label="Tegning av merke ${E(m.nr)}. Venstre øre: ${E(m.v||'ikke beskrevet')}. Høyre øre: ${E(m.h||'ikke beskrevet')}."><path fill-rule="evenodd" d="${E(m.p)}"/></svg>`;
+const orer=m=>`<span class="orer"><span><small>Venstre øre</small>${E(m.v||'Ikke beskrevet')}</span><span><small>Høyre øre</small>${E(m.h||'Ikke beskrevet')}</span></span>`;
+const dnavn=m=>m.d==null?'Uten distrikt':D[m.d].navn;
+// Mearka må ha vært åpnet i nettleseren før en lenke rett til et merke virker. Deretter husker Mearka merket gjennom innloggingen.
+const MEARKA='https://reinmerker-innsyn.landbruksdirektoratet.no',MK='reinmerker-mearka',lenke=m=>`${MEARKA}/app/search/results/tag-info/${m.id}`;let sist=0;try{sist=+localStorage.getItem(MK)||0}catch{}
+const klar=()=>Date.now()-sist<6*864e5;
+const eierKnapp=m=>klar()?`<a class="e" data-mearka href="${lenke(m)}" target="_blank" rel="noopener" aria-label="Se eier av merke ${E(m.nr)} i Mearka">Se eier</a>`:`<button type="button" class="e" data-eier="${m.id}" aria-label="Se eier av merke ${E(m.nr)}">Se eier</button>`;
+document.addEventListener('click',e=>{if(!e.target.closest('[data-mearka]'))return;const ny=!klar();sist=Date.now();try{localStorage.setItem(MK,sist)}catch{}
+ if(ny)setTimeout(()=>{document.querySelectorAll('#liste [data-eier]').forEach(b=>{const m=M.find(m=>m.id===+b.dataset.eier);b.outerHTML=eierKnapp(m)})},300)});
+const stjerne=id=>{const p=!!navn[id]?.fav;return`<button type="button" class="e st" data-fav="${id}" aria-pressed="${p}" aria-label="Favoritt, merke ${E(M.find(m=>m.id===id)?.nr)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4L2.8 9.7l6.4-.8z"/></svg>Favoritt</button>`};
+let mt;function meld(t){$('mld').textContent=t;$('mld').hidden=false;if(dlg.open)dlg.append($('mld'));else document.body.append($('mld'));clearTimeout(mt);mt=setTimeout(()=>$('mld').hidden=true,5000)}
+// Ett dokument per merke: navn, notat og favoritt. Andre felt beholdes når ett endres.
+let lest=false;const ko={};
+function lagre(id,nytt){const jobb=async()=>{if(!lok&&!(db&&uid))throw Error('Kan ikke lagre her. Åpne siden mens du er innlogget i Claude, og prøv igjen.');if(!lok&&!lest)throw Error('Henter det du har lagret. Prøv igjen om litt.');
+  const g=navn[id]||{},v={navn:g.navn||'',notat:g.notat||'',fav:!!g.fav,...nytt},tom=!v.navn&&!v.notat&&!v.fav;
+  if(lok){const k={...navn};if(tom)delete k[id];else k[id]=v;localStorage.setItem(LS,JSON.stringify(k))}
+  else{const d=db.collection('data/users/'+uid).doc(String(id));if(tom)await d.delete();else await d.set(v)}
+  if(tom)delete navn[id];else navn[id]={...v,f:fold(v.navn+' '+v.notat)};favTall()};
+ return ko[id]=(ko[id]||Promise.resolve()).catch(()=>{}).then(jobb)}
+function favTall(){const n=Object.values(navn).filter(x=>x.fav).length;$('bfav').textContent='Favoritter'+(n?` (${n})`:'');$('bfav').setAttribute('aria-pressed',!!st.fav)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fav]');if(!b)return;const id=+b.dataset.fav;b.disabled=true;
+ try{await lagre(id,{fav:!navn[id]?.fav})}catch(x){meld(/^(Kan|Henter)/.test(x.message)?x.message:'Favoritten ble ikke lagret. Prøv igjen.')}
+ document.querySelectorAll(`[data-fav="${id}"]`).forEach(k=>{k.disabled=false;k.setAttribute('aria-pressed',!!navn[id]?.fav)});if(st.fav){const v=vis;sok();vis=Math.max(v,24);tegn()}});
+$('bfav').onclick=()=>{const p=!st.fav;st={q:'',d:'',s:{},fav:p};$('q').value='';velg('');if(p&&innerWidth<900)$('ant').scrollIntoView({block:'start'})};
+const iFav=m=>!st.fav||!!navn[m.id]?.fav;
+const kort=m=>`<article class="m"><button type="button" class="k" data-id="${m.id}"><span class="t"><b>${E(m.nr)}</b><span>${E(dnavn(m))}</span></span>${bilde(m)}${orer(m)}${navn[m.id]?.navn?`<span class="navn">${E(navn[m.id].navn)}</span>`:''}${m.ut?'<small class="ut">Merket er utgående</small>':''}</button><div class="bunn">${eierKnapp(m)}${stjerne(m.id)}</div></article>`;
+function tegn(){if(!M.length)return;const n=treff.length;
+ favTall();$('ant').textContent=st.fav?(n?n+(n===1?' favoritt':' favoritter'):Object.values(navn).some(x=>x.fav)?'Ingen favoritter passer søket':'Ingen favoritter ennå. Trykk på stjernen ved et merke.'):n?n.toLocaleString('nb-NO')+(n===1?' merke':' merker'):'Ingen merker passer søket';
+ $('liste').innerHTML=treff.slice(0,vis).map(kort).join('');merKnapp();$('null').hidden=!(st.q||st.d||st.fav||Object.keys(st.s).length)}
+function merKnapp(){$('mer').hidden=treff.length<=vis;$('mer').textContent='Vis flere merker ('+(treff.length-vis).toLocaleString('nb-NO')+' igjen)'}
+$('mer').onclick=()=>{$('liste').insertAdjacentHTML('beforeend',treff.slice(vis,vis+24).map(kort).join(''));vis+=24;merKnapp()};
+let tq;$('q').oninput=()=>{st.q=$('q').value;clearTimeout(tq);tq=setTimeout(sok,120)};
+$('dsel').onchange=()=>velg($('dsel').value);
+$('null').onclick=()=>{st={q:'',d:'',s:{}};$('q').value='';velg('')};
+// --- snittvelger ---
+$('bsnitt').onclick=()=>{const h=$('snitt').hidden=!$('snitt').hidden;$('bsnitt').setAttribute('aria-expanded',!h);former()};
+function former(){const n=Object.keys(st.s).length;$('bsnitt').textContent=n?`Snitt valgt: ${n}`:'Velg snitt på øret';
+ if($('snitt').hidden||!M.length)return;
+ $('pos').innerHTML=Object.keys(PL).map(p=>`<button type="button" data-p="${p}" class="${tab==p?'on':''}" style="left:${PL[p][0]}%;top:${PL[p][1]}%">${POS[p]}${st.s[p]?' ✓':''}</button>`).join('');
+ const f=iTekst(),c={};M.forEach(m=>{const k=m.s[tab-1];if(k&&iFav(m)&&iDist(m)&&iSnitt(m,tab)&&f(m))c[k]=(c[k]||0)+1});
+ const v=tab<4?'100%':'0%',top=$('former').scrollTop;
+ $('former').innerHTML=S.filter(x=>x.p===tab&&(c[x.k]||st.s[tab]===x.k)).sort((a,b)=>(c[b.k]||0)-(c[a.k]||0)).map(x=>{const u=`url(data:image/png;base64,${x.b})`;
+  return `<button type="button" data-k="${E(x.k)}" aria-pressed="${st.s[tab]===x.k}" aria-label="Snittform ${E(x.k)}, ${c[x.k]||0} merker"><i style="-webkit-mask-image:${u};mask-image:${u};-webkit-mask-position:${v} 0;mask-position:${v} 0"></i>${c[x.k]||0} merker</button>`}).join('')||'<p>Ingen snitt her i dette utvalget.</p>';$('former').scrollTop=top}
+$('pos').onclick=e=>{const b=e.target.closest('[data-p]');if(b){tab=+b.dataset.p;$('former').scrollTop=0;former()}};
+$('former').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;if(st.s[tab]===b.dataset.k)delete st.s[tab];else st.s[tab]=b.dataset.k;sok()};
+// --- kart ---
+let V=[0,0,1,1],hele=V,an=0;const svg=$('svg');
+function setV(v){V=v;svg.setAttribute('viewBox',v.join(' '));const r=svg.getBoundingClientRect(),k=Math.max(v[2]/r.width,v[3]/r.height)||1;
+ svg.style.touchAction=v[2]<hele[2]*.98?'none':'pan-y';
+ svg.querySelectorAll('text').forEach(t=>{const by=t.classList.contains('by');t.setAttribute('font-size',13*k);t.setAttribute('stroke-width',3*k);t.style.display=by?(t.dataset.s/k>0?'':'none'):(t.dataset.s/k>26?'':'none')})}
+function fly(v){cancelAnimationFrame(an);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return setV(v);const a=V.slice(),t0=performance.now();
+ const f=t=>{const u=Math.min(1,(t-t0)/350),e=1-(1-u)**3;setV(a.map((x,i)=>x+(v[i]-x)*e));if(u<1)an=requestAnimationFrame(f)};an=requestAnimationFrame(f)}
+function klem(v){const w=Math.min(hele[2],Math.max(40,v[2])),f=w/v[2],h=v[3]*f;let x=v[0]+(v[2]-w)/2,y=v[1]+(v[3]-h)/2;
+ return[Math.max(hele[0]-w*.4,Math.min(hele[0]+hele[2]-w*.6,x)),Math.max(hele[1]-h*.4,Math.min(hele[1]+hele[3]-h*.6,y)),w,h]}
+const zoom=(f,cx=V[0]+V[2]/2,cy=V[1]+V[3]/2)=>klem([cx-(cx-V[0])*f,cy-(cy-V[1])*f,V[2]*f,V[3]*f]);
+document.querySelector('.zoom').onclick=e=>{const z=e.target.dataset.z;if(z!=null)fly(z==='0'?hele:zoom(z==='1'?.55:1.8))};
+function kart(){hele=[0,0,K.w,K.h];
+ svg.innerHTML=Object.values(K.land).map(p=>`<path class="land" d="${p}"/>`).join('')+
+ K.d.map(d=>`<path class="di${d.v.startsWith('x')?' tom':''}" tabindex="0" role="button" aria-label="${E(d.navn)}" data-v="${d.v}" d="${d.p}"><title>${E(d.navn)}</title></path>`).join('')+
+ `<circle class="di" tabindex="0" role="button" aria-label="Trollheimen" data-v="7" cx="${K.troll[0]}" cy="${K.troll[1]}" r="17"><title>Trollheimen (omtrentlig plassering)</title></circle>`+
+ K.d.map(d=>`<text x="${d.x}" y="${d.y}" dy=".35em" data-s="${Math.min(d.bb[2]-d.bb[0],d.bb[3]-d.bb[1])}">${E(d.nr)}</text>`).join('')+
+ K.byer.map(b=>`<text class="by" data-s="1" x="${b[1]}" y="${b[2]}">${E(b[0])}</text>`).join('');
+ setV(hele)}
+const pt=new Map();let fl=0,d0=0;
+const P=e=>{const r=svg.getBoundingClientRect(),k=Math.max(V[2]/r.width,V[3]/r.height);return[V[0]+V[2]/2+(e.clientX-r.left-r.width/2)*k,V[1]+V[3]/2+(e.clientY-r.top-r.height/2)*k,k]};
+svg.addEventListener('pointerdown',e=>{pt.set(e.pointerId,e);if(pt.size===1)fl=0;cancelAnimationFrame(an)});
+svg.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const k=P(e)[2];
+ if(pt.size===1){const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;if(!fl&&Math.hypot(dx,dy)<7)return;fl=1;if(!svg.hasPointerCapture(e.pointerId))svg.setPointerCapture(e.pointerId);if(V[2]<hele[2]*.98)setV(klem([V[0]-dx*k,V[1]-dy*k,V[2],V[3]]))}
+ else{fl=1;const a=[...pt.values()],før=Math.hypot(a[0].clientX-a[1].clientX,a[0].clientY-a[1].clientY);pt.set(e.pointerId,e);const b=[...pt.values()],nå=Math.hypot(b[0].clientX-b[1].clientX,b[0].clientY-b[1].clientY);
+  const c=P({clientX:(b[0].clientX+b[1].clientX)/2,clientY:(b[0].clientY+b[1].clientY)/2});if(nå>0)setV(zoom(før/nå,c[0],c[1]))}
+ pt.set(e.pointerId,e)});
+for(const t of['pointerup','pointercancel','pointerleave'])svg.addEventListener(t,e=>{if(t!=='pointerleave'||e.pointerType==='mouse')pt.delete(e.pointerId)});
+svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&V[2]>=hele[2]*.98&&e.deltaY>0)return;if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const c=P(e);setV(zoom(e.deltaY<0?.85:1.18,c[0],c[1]))},{passive:false});
+svg.addEventListener('click',e=>{const v=e.target.dataset?.v;if(v&&!fl)velg(st.d===v?'':v)});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.v){e.preventDefault();velg(e.target.dataset.v)}});
+function velg(v){st.d=v;$('dsel').value=v.startsWith('x')?'':v;markert();
+ if(K){const g=K.d.filter(d=>d.v===(NY.includes(+v)?'k16':v));if(v===''||v==='ingen')fly(hele);else if(v==='7')fly(klem([K.troll[0]-120,K.troll[1]-140,240,240*K.h/K.w]));else if(g.length){const b=g[0].bb,w=Math.max(b[2]-b[0],(b[3]-b[1])*K.w/K.h,60)*1.5;fly(klem([(b[0]+b[2]-w)/2,(b[1]+b[3]-w*K.h/K.w)/2,w,w*K.h/K.w]))}}
+ sok()}
+function markert(){const k=NY.includes(+st.d)?'k16':st.d;svg.querySelectorAll('.di').forEach(p=>p.classList.toggle('on',p.dataset.v===k&&k!==''));
+ const b=$('valgt');if(!st.d){b.innerHTML='<p>Trykk på et distrikt i kartet for å se merkene der.</p>';return}
+ if(k==='k16'){b.innerHTML=`<h2>${st.d==='k16'?'Karasjok vest, tidligere distrikt 16':E(D[st.d].navn)}</h2><p>Distrikt 16 ble delt 1. april 2026. Kartet har ikke de nye grensene ennå, så velg distrikt her.</p><div class="chips">${NY.map(i=>`<button type="button" data-v="${i}" aria-pressed="${st.d==i}">${E(D[i].navn.replace(/^\S+ /,''))}</button>`).join('')}</div>`;return}
+ const d=K.d.find(d=>d.v===st.d);
+ b.innerHTML=st.d==='ingen'?'<h2>Uten distrikt</h2><p>Registeret oppgir ikke distrikt for disse merkene.</p>':st.d.startsWith('x')?`<h2>${E(d.navn)}</h2><p>Registeret har ingen merker på dette området.</p>`:`<h2>${E(D[st.d].navn)}</h2><p>${E(D[st.d].o)}${st.d==='7'?'. Plasseringen i kartet er omtrentlig.':''}</p>`}
+$('valgt').onclick=e=>{const v=e.target.dataset.v;if(v)velg(st.d===v?'k16':v)};
+// --- ett merke ---
+const dlg=$('dlg');
+function vismerke(id,felt){const m=M.find(m=>m.id===id);if(!m)return;open=id;const n=navn[id]||{};
+ dlg.innerHTML=`<div class="to"><h2 id="dt">Merke ${E(m.nr)}</h2><button type="button" class="x" id="lukk" aria-label="Lukk">×</button></div>${bilde(m)}${orer(m)}
+ <dl><dt>Distrikt</dt><dd>${E(dnavn(m))}</dd><dt>Område</dt><dd>${E(O[m.o]||'Ikke oppgitt')}</dd><dt>Registrert</dt><dd>${E(m.ar)}</dd>${m.ut?'<dt>Status</dt><dd>Merket er utgående</dd>':''}</dl>${stjerne(id)}
+ <section class="eier" id="eier"><h3>Se eier</h3>${klar()?`<p>Mearka åpner merke ${E(m.nr)}. Trykk «Logg inn for å se mer» og bruk BankID, så kommer du tilbake til det samme merket.</p><a data-mearka href="${lenke(m)}" target="_blank" rel="noopener">Se eier av merke ${E(m.nr)}</a><p>Får du en feilmelding? <a class="l" data-mearka href="${MEARKA}/app" target="_blank" rel="noopener">Åpne Mearka</a>, vent til siden vises, og prøv igjen.</p>`:`<p>Første gang må Mearka åpnes én gang på denne enheten. Senere går «Se eier» rett til merket.</p><a data-mearka href="${MEARKA}/app" target="_blank" rel="noopener">1. Åpne Mearka, og kom tilbake hit</a><a data-mearka href="${lenke(m)}" target="_blank" rel="noopener">2. Se eier av merke ${E(m.nr)}</a><p>I steg 2 trykker du «Logg inn for å se mer» og bruker BankID. Da kommer du tilbake til det samme merket.</p>`}<p>Du må være registrert reineier eller ha fått tilgang, og du trenger dekning.</p></section>
+ <form id="nf"><label>Eier<input id="nn" maxlength="120" autocomplete="off" value="${E(felt?felt[0]:n.navn)}"></label><label>Notat<input id="nt" maxlength="400" autocomplete="off" value="${E(felt?felt[1]:n.notat)}"></label><button id="nb">Lagre</button><p id="ns" role="status">Bare du ser det du skriver her. Navnet blir søkbart for deg.</p></form>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('lukk').onclick=()=>dlg.close();
+ $('nf').onsubmit=async e=>{e.preventDefault();const s=$('ns'),a=$('nn').value.trim(),t=$('nt').value.trim();
+  $('nb').disabled=true;s.textContent='Lagrer …';try{await lagre(id,{navn:a,notat:t});s.textContent=a||t?'Lagret.':'Fjernet.';if(st.q)sok();else tegn()}catch(x){s.textContent=/^(Kan|Henter)/.test(x.message)?x.message:'Lagringen mislyktes. Prøv igjen.'}$('nb').disabled=false}}
+$('liste').onclick=e=>{const b=e.target.closest('[data-id]');if(b)return vismerke(+b.dataset.id);const o=e.target.closest('[data-eier]');if(o){vismerke(+o.dataset.eier);$('eier').scrollIntoView({block:'center'})}};
+dlg.addEventListener('close',()=>open=null);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+// --- oppstart ---
+async function hent(u,tot){const inn=document.getElementById('fil-'+u);if(inn)return JSON.parse(inn.textContent);const r=await fetch(u);if(!r.ok)throw Error(u);if(!tot||!r.body)return r.json();const rd=r.body.getReader(),c=[];let n=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;$('lp').value=Math.min(1,n/tot);$('lt').textContent=`Henter merkene … ${(n/1e6).toFixed(1).replace('.',',')} MB`}return JSON.parse(await new Blob(c).text())}
+async function start(gml){
+ try{const mp=hent('merker.json',2954381),sp=hent('snitt.json');sp.catch(()=>{});mp.catch(()=>{});K=await hent('kart.json');
+  K.omr.forEach(o=>{O[o.id]=o.navn;o.d.forEach(d=>D[d.id]={navn:d.navn,o:o.navn})});
+  K.d.forEach(d=>{const r=d.navn.match(/^(\w+)-/);d.nr=d.d?(D[d.d].navn.match(/^\S+ (\S+)/)||[])[1]||'':r?r[1]:'';d.v=d.d?String(d.d):d.k==='ZS'?'k16':'x'+d.k;d.navn=d.d?D[d.d].navn:d.k==='ZS'?'Karasjok vest, tidligere distrikt 16':d.navn.replace(/^\w+-/,'')});
+  $('dsel').insertAdjacentHTML('beforeend',K.omr.map(o=>`<optgroup label="${E(o.navn)}">${o.id===7?'<option value="k16">Tidligere distrikt 16, alle nye</option>':''}${o.d.map(d=>`<option value="${d.id}">${E(d.navn)}</option>`).join('')}</optgroup>`).join('')+'<option value="ingen">Uten distrikt</option>');
+  kart();
+  M=await mp;S=await sp;M.forEach(m=>{const d=D[m.d];m.f=fold([d?d.navn:'uten distrikt',O[m.o],m.v,m.h].join(' '));m.dn=d?(d.navn.match(/\d+/g)||[]):[]});
+  $('last').hidden=true;
+  if(gml?.st){st=gml.st;$('q').value=st.q}velg(st.d);if(gml?.open)vismerke(gml.open,gml.felt)
+ }catch(x){console.error(x);$('lt').textContent='Merkene kunne ikke hentes. Last siden på nytt.';$('lp').hidden=true}
+ try{const c=window.claude;if(!c?.use){lok=true;$('hvor').textContent='Navn og favoritter lagres bare på denne enheten.';navn=JSON.parse(localStorage.getItem(LS)||'{}');Object.values(navn).forEach(v=>v.f=fold((v.navn||'')+' '+(v.notat||'')));if(M.length)tegn();return}const[u,b]=await Promise.all([c.use('user'),c.use('db')]);uid=u&&await u.id();db=b;
+  if(db&&uid)db.collection('data/users/'+uid).onSnapshot(s=>{if(s.metadata?.fromCache!==true)lest=true;navn={};s.docs.forEach(d=>{const v=d.data();navn[d.id]={navn:v.navn||'',notat:v.notat||'',fav:!!v.fav,f:fold((v.navn||'')+' '+(v.notat||''))}});if(M.length){if(st.q||st.fav){const v=vis;sok();vis=Math.max(v,24)}tegn();if(open&&dlg.open&&document.activeElement?.form!==$('nf')&&!$('nn').value&&!$('nt').value&&navn[open]){$('nn').value=navn[open].navn;$('nt').value=navn[open].notat}}},()=>{})}catch(x){console.error(x)}}
+addEventListener('resize',()=>K&&setV(V));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,open,felt:open&&$('nn')?[$('nn').value,$('nt').value]:null}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}</script><dialog id="idlg" aria-labelledby="it"><div class="to"><h2 id="it">Ha appen på telefonen</h2><button type="button" class="x" id="ilukk" aria-label="Lukk">×</button></div>
+<p id="iklar" role="status"><b>Laster ned for bruk uten dekning …</b></p>
+<button type="button" id="inst" class="ikn" hidden>Installer appen</button>
+<div id="ios"><h3>iPhone og iPad</h3><ol><li>Åpne siden i Safari.</li><li>Trykk på del-knappen, firkanten med pil opp.</li><li>Velg «Legg til på Hjem-skjerm».</li><li>Åpne appen fra Hjem-skjermen én gang mens du har dekning.</li></ol></div>
+<div id="andr"><h3>Android</h3><ol><li>Åpne siden i Chrome.</li><li>Trykk på menyen med tre prikker.</li><li>Velg «Legg til på startsiden» eller «Installer app».</li><li>Åpne appen én gang mens du har dekning.</li></ol></div>
+<button type="button" id="del" class="ikn">Send appen til noen</button>
+<p>Navn og favoritter ligger bare på din telefon. De følger ikke med når du sender appen.</p></dialog>
+<div id="ny" role="status" hidden>Ny versjon er klar. <button type="button" id="nyk">Oppdater</button></div>
+<style>#ny{position:fixed;left:16px;right:16px;bottom:20px;z-index:8;max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px}#nyk{border:0;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700;padding:0 16px}.ikn{display:block;width:100%;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;margin:12px 0}#idlg h3{margin-top:16px;font-size:20px}#idlg ol{padding-left:22px;margin:8px 0}</style>
+<script>{const $=i=>document.getElementById(i),d=$('idlg'),b=document.createElement('button');b.type='button';b.id='binst';b.textContent='Ha på telefonen / del';document.querySelector('.fil').append(b);
+b.onclick=()=>d.showModal();$('ilukk').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+if(/Android/.test(navigator.userAgent))$('ios').before($('andr'));
+let pr;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pr=e;$('inst').hidden=false});$('inst').onclick=async()=>{if(!pr)return;pr.prompt();await pr.userChoice;pr=null;$('inst').hidden=true};
+if(matchMedia('(display-mode:standalone)').matches||navigator.standalone){$('ios').hidden=$('andr').hidden=true;$('it').textContent='Del appen';b.textContent='Del appen'}
+$('del').onclick=async()=>{const u=new URL('./',location.href).href;try{if(navigator.share)await navigator.share({title:'Reinmerker',text:'Søk i reinmerker, også uten dekning',url:u});else{await navigator.clipboard.writeText(u);$('del').textContent='Lenken er kopiert'}}catch(e){if(e.name!=='AbortError')$('del').textContent=u}};
+const feil=()=>$('iklar').innerHTML='<b>Ikke lagret for bruk uten dekning.</b> Last siden på nytt mens du har dekning.';
+// Ny versjon: hentes i bakgrunnen når appen åpnes med dekning, og tas i bruk når brukeren trykker eller åpner appen neste gang.
+if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let før=!!sw.controller;
+ sw.addEventListener('controllerchange',()=>{if(før)$('ny').hidden=false;før=true});$('nyk').onclick=()=>location.reload();
+ const sjekk=()=>{if(document.visibilityState==='visible'&&navigator.onLine)sw.getRegistration().then(r=>r?.update()).catch(()=>{})};
+ document.addEventListener('visibilitychange',sjekk);addEventListener('online',sjekk)}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('off').textContent='Siden er lagret og virker uten dekning.';$('iklar').innerHTML='<b>Klar: appen virker uten dekning.</b>';navigator.storage?.persist?.()}).catch(feil);else feil()}</script>
+</body></html>
