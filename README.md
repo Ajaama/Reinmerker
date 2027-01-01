@@ -1,8 +1,5 @@
 # Reinmerker
 
-Søkbar oversikt over registrerte reinmerker, med kart. Virker uten dekning når den er lagt til på Hjem-skjermen.
+Appen har flyttet til [finnreinmerke.no](https://finnreinmerke.no), og koden ligger i [Ajaama/finnreinmerke](https://github.com/Ajaama/finnreinmerke).
 
-- Merker og snitt: [Mearka](https://reinmerker-innsyn.landbruksdirektoratet.no), Landbruksdirektoratet, hentet 1. januar 2027.
-- Distriktsgrenser: NIBIO (NLOD).
-
-Dette er en uoffisiell kopi. Registeret i Mearka gjelder. Eiernavn er ikke med.
+Denne siden sender bare gamle lenker videre. Den siste utgaven av den gamle appen ligger i historikken, i utgaven `57cab2d`.
