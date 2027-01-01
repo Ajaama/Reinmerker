@@ -416,8 +416,8 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()
 <p>Den nye appen heter <b>Finn reinmerke</b> og ligger på <b>finnreinmerke.no</b>. Det du har lagret, ligger bare her. Slik tar du det med deg:</p>
 <h3>1. Lag en fil med alt</h3><p id="fip" hidden>Velg «Arkiver i Filer» når du får spørsmål om hvor filen skal.</p><button type="button" class="ikn" id="ffil">Lag fil med alt</button><p id="finf" role="status"></p>
 <h3>2. Hent den nye appen</h3><p>Legg den på telefonen slik guiden viser, og åpne den fra ikonet.</p><a class="ikn" href="https://finnreinmerke.no/" target="_blank" rel="noopener">Åpne finnreinmerke.no</a>
-<h3>3. Hent inn filen</h3><p>Trykk «Del navn» og «Hent fra fil» i den nye appen, og velg filen <b>reinmerker-alt.txt</b>.</p>
-<p>Virker ikke filen? <button type="button" id="fkop">Kopier alt</button> og bruk «Lim inn navn» i den nye appen.</p>
+<h3>3. Hent inn filen</h3><p>Trykk «Del og hent» og «Hent fra fil» i den nye appen, og velg filen <b>reinmerker-alt.txt</b>.</p>
+<p>Virker ikke filen? <button type="button" id="fkop">Kopier alt</button> og bruk «Del og hent» og «Lim inn» i den nye appen.</p>
 <p>Ingenting slettes her. Ta bort den gamle appen først når alt er på plass i den nye.</p></dialog>
 <style>#fstr{display:block;width:100%;border:0;background:var(--red);color:light-dark(#fff,#14060a);font-weight:700;padding:8px 16px}#fdlg{max-width:520px}#fdlg h3{margin-top:20px;font-size:20px}#fdlg p{margin:8px 0}#fkop{border:0;background:none;padding:0;text-decoration:underline;font-weight:700}#fdlg a.ikn{min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none}</style>
 <script>{const $=i=>document.getElementById(i),d=$('fdlg'),b=document.createElement('button');b.type='button';b.id='fstr';b.textContent='Appen har flyttet til finnreinmerke.no. Ta med alt du har lagret';document.querySelector('header').before(b);
