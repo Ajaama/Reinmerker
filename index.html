@@ -221,26 +221,37 @@ async function start(gml){
 addEventListener('resize',()=>K&&setV(V));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,open,felt:open&&$('nn')?[$('nn').value,$('nt').value]:null}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
-}</script><dialog id="idlg" aria-labelledby="it"><div class="to"><h2 id="it">Ha appen på telefonen</h2><button type="button" class="x" id="ilukk" aria-label="Lukk">×</button></div>
-<p id="iklar" role="status"><b>Laster ned for bruk uten dekning …</b></p>
-<button type="button" id="inst" class="ikn" hidden>Installer appen</button>
-<div id="ios"><h3>iPhone og iPad</h3><ol><li>Åpne siden i Safari.</li><li>Trykk på del-knappen, firkanten med pil opp.</li><li>Velg «Legg til på Hjem-skjerm».</li><li>Åpne appen fra Hjem-skjermen én gang mens du har dekning.</li></ol></div>
-<div id="andr"><h3>Android</h3><ol><li>Åpne siden i Chrome.</li><li>Trykk på menyen med tre prikker.</li><li>Velg «Legg til på startsiden» eller «Installer app».</li><li>Åpne appen én gang mens du har dekning.</li></ol></div>
-<button type="button" id="del" class="ikn">Send appen til noen</button>
-<p>Navn og favoritter ligger bare på din telefon. De følger ikke med når du sender appen.</p></dialog>
+}</script><dialog id="idlg" aria-labelledby="it"><div class="to"><h2 id="it">Legg appen på telefonen</h2><button type="button" class="x" id="ilukk" aria-label="Lukk">×</button></div>
+<p id="iom">Da får du Reinmerker som et ikon på telefonen, og den virker uten dekning.</p>
+<div id="ivalg" role="group" aria-label="Type telefon"><button type="button" data-t="ios">iPhone</button><button type="button" data-t="andr">Android</button></div>
+<div id="iapp" hidden><p><b>Åpne lenken i <span id="inett">Safari</span> først.</b> Det går ikke å legge til appen herfra. Kopier lenken, og lim den inn i <span id="inett2">Safari</span>.</p><button type="button" class="ikn" id="ikop">Kopier lenken</button></div>
+<div id="ios"><ol><li><span>Trykk på <b>•••</b> ved siden av adressen, og så <b>Del</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M8 10H5v11h14V10h-3"/></svg>. På eldre iPhoner ligger del-knappen nederst på skjermen.</span></li><li><span>Rull ned i listen, og velg <b>Legg til på Hjem-skjerm</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8m-4-4h8"/></svg></span></li><li><span>La <b>Åpne som nettapp</b> stå på hvis du ser valget, og trykk <b>Legg til</b>.</span></li><li><span>Åpne appen fra det nye ikonet <b>mens du har dekning</b>. Vent til merkene vises. Nå virker den også uten.</span></li></ol></div>
+<div id="andr"><button type="button" id="inst" class="ikn" hidden>Installer appen</button><p id="ieller" hidden>Eller gjør det fra menyen:</p><ol><li><span>Trykk på <b>⋮</b> øverst til høyre i Chrome.</span></li><li><span>Velg <b>Legg til på startsiden</b> eller <b>Installer app</b>.</span></li><li><span>Trykk <b>Installer</b> eller <b>Legg til</b>.</span></li><li><span>Åpne appen fra det nye ikonet <b>mens du har dekning</b>. Vent til merkene vises. Nå virker den også uten.</span></li></ol></div>
+<p id="iklar" role="status"></p>
+<button type="button" id="ivid" class="ikn">Se merkene først</button>
+<button type="button" id="del" class="ikn lys">Send appen til noen</button>
+<p class="liten">Navn og favoritter ligger bare på din telefon. De følger ikke med når du sender appen.</p></dialog>
 <div id="ny" role="status" hidden>Ny versjon er klar. <button type="button" id="nyk">Oppdater</button></div>
-<style>#ny{position:fixed;left:16px;right:16px;bottom:20px;z-index:8;max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px}#nyk{border:0;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700;padding:0 16px}.ikn{display:block;width:100%;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;margin:12px 0}#idlg h3{margin-top:16px;font-size:20px}#idlg ol{padding-left:22px;margin:8px 0}</style>
+<style>#ny{position:fixed;left:16px;right:16px;bottom:20px;z-index:8;max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px}#nyk{border:0;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700;padding:0 16px}.ikn{display:block;width:100%;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;margin:12px 0}.lys{background:none;color:inherit;border:1.5px solid var(--dist)}#idlg{max-width:520px}#idlg p{margin:10px 0}#idlg .liten{font-size:14px;color:var(--dim)}#idlg ol{list-style:none;padding:0;margin:14px 0;counter-reset:n}#idlg li{counter-increment:n;display:flex;gap:12px;padding:10px 0;border-top:1.5px solid var(--line)}#idlg li::before{content:counter(n);flex:none;width:32px;height:32px;border-radius:50%;background:var(--red);color:light-dark(#fff,#14060a);font-weight:700;display:grid;place-items:center}#idlg li svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#ivalg{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ivalg button{border:1.5px solid var(--dist);border-radius:10px;background:none}#ivalg button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band);font-weight:700}#iapp{background:var(--panel);border-radius:12px;padding:4px 14px;margin-top:12px}</style>
 <script>{const $=i=>document.getElementById(i),d=$('idlg'),b=document.createElement('button');b.type='button';b.id='binst';b.textContent='Ha på telefonen / del';document.querySelector('.fil').append(b);
-b.onclick=()=>d.showModal();$('ilukk').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
-if(/Android/.test(navigator.userAgent))$('ios').before($('andr'));
-let pr;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pr=e;$('inst').hidden=false});$('inst').onclick=async()=>{if(!pr)return;pr.prompt();await pr.userChoice;pr=null;$('inst').hidden=true};
-if(matchMedia('(display-mode:standalone)').matches||navigator.standalone){$('ios').hidden=$('andr').hidden=true;$('it').textContent='Del appen';b.textContent='Del appen'}
-$('del').onclick=async()=>{const u=new URL('./',location.href).href;try{if(navigator.share)await navigator.share({title:'Reinmerker',text:'Søk i reinmerker, også uten dekning',url:u});else{await navigator.clipboard.writeText(u);$('del').textContent='Lenken er kopiert'}}catch(e){if(e.name!=='AbortError')$('del').textContent=u}};
-const feil=()=>$('iklar').innerHTML='<b>Ikke lagret for bruk uten dekning.</b> Last siden på nytt mens du har dekning.';
+const ua=navigator.userAgent,andr=/Android/.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),egen=matchMedia('(display-mode:standalone)').matches||!!navigator.standalone;
+const iApp=(andr||ios)&&/FBA[NV]|FB_IAB|Instagram|Messenger|Snapchat|Line\/|; wv\)/.test(ua),lest=()=>{try{return localStorage.getItem('reinmerker-guide')}catch{return'1'}};
+const vis=t=>{$('ios').hidden=egen||t!=='ios';$('andr').hidden=egen||t!=='andr';$('ivalg').hidden=egen;$('ivalg').querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k.dataset.t===t));$('inett').textContent=$('inett2').textContent=t==='ios'?'Safari':'Chrome'};
+vis(andr?'andr':'ios');$('iapp').hidden=!iApp;$('ivalg').onclick=e=>{if(e.target.dataset.t)vis(e.target.dataset.t)};
+$('ivid').onclick=()=>d.close();d.addEventListener('close',()=>{try{localStorage.setItem('reinmerker-guide','1')}catch{}$('ivid').textContent='Lukk'});
+const apne=()=>{if(!d.open)d.showModal();d.scrollTop=0};b.onclick=apne;
+const adr=()=>new URL('./',location.href).href;$('ikop').onclick=async()=>{try{await navigator.clipboard.writeText(adr());$('ikop').textContent='Lenken er kopiert'}catch{$('ikop').textContent=adr()}};
+if(lest())$('ivid').textContent='Lukk';
+if(location.hash==='#guide'||((andr||ios)&&!egen&&!lest()))apne();
+$('ilukk').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+let pr;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pr=e;$('inst').hidden=$('ieller').hidden=false});$('inst').onclick=async()=>{if(!pr)return;pr.prompt();await pr.userChoice;pr=null;$('inst').hidden=$('ieller').hidden=true};
+if(egen){$('it').textContent='Del appen';$('iom').textContent='Den du sender til, får en enkel guide når lenken åpnes.';b.textContent='Del appen'}
+$('del').onclick=async()=>{const u=adr();try{if(navigator.share)await navigator.share({title:'Reinmerker',text:'Her er Reinmerker, en app der du kan søke opp reinmerker, også uten dekning. Åpne lenken på telefonen og følg guiden som kommer opp.',url:u});else{await navigator.clipboard.writeText(u);$('del').textContent='Lenken er kopiert'}}catch(e){if(e.name!=='AbortError')$('del').textContent=u}};
+const feil=()=>$('iklar').textContent=iApp?'':'Appen er ikke lagret for bruk uten dekning ennå. Last siden på nytt mens du har dekning.';
 // Ny versjon: hentes i bakgrunnen når appen åpnes med dekning, og tas i bruk når brukeren trykker eller åpner appen neste gang.
 if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let før=!!sw.controller;
  sw.addEventListener('controllerchange',()=>{if(før)$('ny').hidden=false;før=true});$('nyk').onclick=()=>location.reload();
  const sjekk=()=>{if(document.visibilityState==='visible'&&navigator.onLine)sw.getRegistration().then(r=>r?.update()).catch(()=>{})};
  document.addEventListener('visibilitychange',sjekk);addEventListener('online',sjekk)}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('off').textContent='Siden er lagret og virker uten dekning.';$('iklar').innerHTML='<b>Klar: appen virker uten dekning.</b>';navigator.storage?.persist?.()}).catch(feil);else feil()}</script>
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('off').textContent='Siden er lagret og virker uten dekning.';$('iklar').textContent=egen?'Klar: appen virker uten dekning.':'';navigator.storage?.persist?.()}).catch(feil);else feil()}</script>
 </body></html>
