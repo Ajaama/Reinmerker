@@ -8,7 +8,7 @@
 Sluttkode 0: ingen endringer. 10: endringer skrevet, klare til publisering. 2: stoppet, ingenting skrevet.
 Krever: pillow numpy scikit-image. Merker slettes aldri: fjernede merker flyttes til arkivet i endringer.json.
 """
-import argparse, base64, collections, datetime, hashlib, io, json, os, re, sys, urllib.request
+import argparse, base64, collections, datetime, hashlib, io, json, os, re, shutil, sys, urllib.request
 import numpy as np
 from PIL import Image, ImageDraw
 from skimage.filters import gaussian
@@ -73,12 +73,18 @@ def form(b, pos):
     if form.iou < .985: raise Stopp('en snittform ble ikke lik originalen')
     return ut
 
-def sett_versjon():
+def sett_versjon(ROT=ROT):
     """Ny versjon i sw.js når en fil i appen er endret, slik at telefonene henter den."""
     v = hashlib.sha256(b''.join(open(os.path.join(ROT, f), 'rb').read() for f in APPFILER)).hexdigest()[:10]
     p = os.path.join(ROT, 'sw.js'); s = open(p).read(); n, k = re.subn(r"V='reinmerker-[0-9a-z]+'", f"V='reinmerker-{v}'", s, count=1)
     if k != 1: raise Stopp('fant ikke versjonen i sw.js')
     open(p, 'w').write(n)
+
+def kopier(mappe):
+    """Legger de samme dataene i appen på finnreinmerke.no (mappen app/ i det repoet). Navn og utseende der røres ikke."""
+    if not os.path.isfile(os.path.join(mappe, 'sw.js')): raise Stopp(f'{mappe} er ikke en app-mappe')
+    for f in ['merker.json', 'snitt.json', 'kart.json', 'endringer.json', 'sjekket.json']: shutil.copyfile(os.path.join(ROT, f), os.path.join(mappe, f))
+    sett_versjon(mappe)
 
 def kjor(a):
     dato = a.dato or datetime.date.today().isoformat()
@@ -139,6 +145,10 @@ def kjor(a):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--kilde'); p.add_argument('--dato'); p.add_argument('--prov', action='store_true'); p.add_argument('--godkjent', action='store_true')
-    try: k = kjor(p.parse_args())
+    p.add_argument('--ogsa', help='app-mappen i repoet finnreinmerke, som skal få de samme dataene')
+    a = p.parse_args()
+    try:
+        k = kjor(a)
+        if a.ogsa and not a.prov: kopier(a.ogsa)
     except Exception as x: print('STOPPET, ingenting er skrevet:', type(x).__name__, x); k = 2
     sys.exit(k)
