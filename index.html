@@ -108,7 +108,7 @@ footer{background:var(--panel);padding:24px 16px;font-size:15px}footer p{max-wid
 <div id="sbunn"><button type="button" id="snull">Nullstill snitt</button><button type="button" id="svis"></button></div></dialog>
 <dialog id="edlg" aria-labelledby="edt"><div class="to"><h2 id="edt">Endringer i registeret</h2><button type="button" class="x" id="elukk" aria-label="Lukk">×</button></div><div id="einn"></div></dialog>
 <dialog id="ndlg" aria-labelledby="ndt"><div class="to"><h2 id="ndt">Del navn</h2><button type="button" class="x" id="nlukk" aria-label="Lukk">×</button></div>
-<h3>Har du fått navn?</h3><p>Kopier hele meldingen du fikk, og trykk her.</p><button type="button" class="kn" id="nlim">Lim inn navn</button><textarea id="ntekst" rows="4" aria-label="Lim inn meldingen her" placeholder="Hold inne her, og velg Lim inn" hidden></textarea><div id="nres" aria-live="polite"></div>
+<h3>Har du fått navn?</h3><p>Kopier hele meldingen du fikk, og trykk her. Appen fyller bare ut det som mangler hos deg.</p><button type="button" class="kn" id="nlim">Lim inn navn</button><textarea id="ntekst" rows="4" aria-label="Lim inn meldingen her" placeholder="Hold inne her, og velg Lim inn" hidden></textarea><div id="nres" aria-live="polite"></div>
 <h3>Send navnene dine</h3><p id="nant"></p><button type="button" class="kn" id="nmeld">Send som melding</button><p class="liten2">Vil du bare sende ett navn? Åpne merket, og trykk «Send navnet».</p>
 <p class="adv"><b>Navn på eiere er personopplysninger.</b> Send dem bare til folk du kjenner og stoler på, og bare navn du vet er riktige.</p>
 <details><summary>Bruk fil i stedet</summary><p>Passer når du har mange navn eller vil ta med notater.</p><label class="kr"><input type="checkbox" id="nmed"> Ta med notatene mine</label><button type="button" class="kn lys" id="nsend">Lag fil og send</button><label class="kn lys" for="nfil">Hent navn fra en fil</label><input type="file" id="nfil" accept=".txt,.json,text/plain,application/json"></details></dialog>
@@ -222,15 +222,17 @@ $('ntekst').oninput=()=>{const t=$('ntekst').value;if(!t.trim())return;try{les(t
 function hentInn(tekst,f1,f2){const R=$('nres');let rader;try{rader=les(tekst)}catch{R.innerHTML=`<p><b>${f1}</b> ${f2}</p>`;return}
  // Ulik: begge har fylt ut samme felt, men forskjellig. Ny: fyller bare ut noe som mangler.
  const fa=t=>fold(t).replace(/\s+/g,''),G=r=>navn[r.m.id]||{},strid=r=>(r.navn&&G(r).navn&&fold(r.navn)!==fold(G(r).navn))||(r.andel&&G(r).andel&&fa(r.andel)!==fa(G(r).andel));
- const ulik=rader.filter(strid),nye=rader.filter(r=>!strid(r)&&((r.navn&&!G(r).navn)||(r.andel&&!G(r).andel))),like=rader.length-nye.length-ulik.length;
- if(!nye.length&&!ulik.length){R.innerHTML=`<p>${rader.length?'Du har allerede alle disse navnene.':'Fant ingen navn.'}</p>`;return}
- const inn=()=>{const før={...navn},ny={...navn},valgt=[...nye,...ulik.filter((_,i)=>R.querySelector(`[data-i="${i}"]`)?.checked)];
-  for(const r of valgt){const g=ny[r.m.id]||{},v={navn:r.navn||g.navn||'',andel:r.andel||g.andel||'',notat:g.notat||r.notat,fav:!!g.fav};ny[r.m.id]={...v,f:egenF(v)}}
-  try{skriv(ny)}catch{R.innerHTML='<p><b>Navnene ble ikke lagret.</b> Telefonen har ikke nok plass.</p>';return}
-  $('ntekst').hidden=true;R.innerHTML=`<p><b>${valgt.length} navn er hentet inn.</b>${like?` ${like} hadde du fra før.`:''}</p>${valgt.length<=5?valgt.map(r=>`<p>Merke ${E(r.m.nr)}: ${E(eier(r))}</p>`).join(''):''}<button type="button" class="kn lys" id="nangre">Angre</button>`;
-  $('nangre').onclick=()=>{try{skriv(før);R.innerHTML='<p>Navnene er fjernet igjen.</p>'}catch{}}};
- if(!ulik.length)return inn();
- R.innerHTML=(nye.length||like?`<p><b>${flert(nye.length,'nytt navn','nye navn')}</b>${like?`, og ${like} du har fra før`:''}.</p>`:'')+`<p><b>${flert(ulik.length,'merke har','merker har')} andre opplysninger hos deg.</b> Dine beholdes hvis du ikke krysser av.</p><ul>${ulik.map((r,i)=>`<li><label class="kr"><input type="checkbox" data-i="${i}"><span>Merke ${E(r.m.nr)}: bytt <b>${E(eier(G(r)))}</b> med <b>${E(eier(r))}</b></span></label></li>`).join('')}</ul><button type="button" class="kn" id="nhent">Hent inn navnene</button>`;$('nhent').onclick=inn}
+ // Tomme felt fylles ut hvert for seg. Det som er fylt ut fra før, byttes bare når brukeren krysser av og trykker «Bytt».
+ const FE=['navn','andel','notat'],ulik=rader.filter(strid),nye=rader.filter(r=>FE.some(k=>r[k]&&!G(r)[k])),før={...navn};
+ if(!nye.length&&!ulik.length){R.innerHTML=`<p>${rader.length?'Du har allerede alt dette. Ingenting er endret.':'Fant ingen navn.'}</p>`;return}
+ const legg=(l,bytt)=>{const ny={...navn};for(const r of l){const g=ny[r.m.id]||{},v={fav:!!g.fav};for(const k of FE)v[k]=bytt&&k!=='notat'?r[k]||g[k]||'':g[k]||r[k]||'';ny[r.m.id]={...v,f:egenF(v)}}
+  try{skriv(ny);return true}catch{R.innerHTML='<p><b>Navnene ble ikke lagret.</b> Telefonen har ikke nok plass.</p>';return false}};
+ if(nye.length&&!legg(nye))return;$('ntekst').hidden=true;
+ const angre='<button type="button" class="kn lys" id="nangre">Angre</button>',paaAngre=()=>{const b=$('nangre');if(b)b.onclick=()=>{try{skriv(før);R.innerHTML='<p>Alt er slik det var før du hentet inn.</p>'}catch{}}};
+ R.innerHTML=(nye.length?`<p><b>Fylte ut det som manglet på ${flert(nye.length,'merke','merker')}.</b> Det du hadde fra før, er ikke endret.</p>${nye.length<=5?nye.map(r=>`<p>Merke ${E(r.m.nr)}: ${E(eier(G(r)))}</p>`).join(''):''}`:'<p><b>Ingenting er endret.</b></p>')+
+  (ulik.length?`<details><summary>${flert(ulik.length,'merke har','merker har')} andre opplysninger enn dem du har. Ditt er beholdt.</summary><p>Kryss av bare hvis du vil bytte ut ditt eget.</p><ul>${ulik.map((r,i)=>`<li><label class="kr"><input type="checkbox" data-i="${i}"><span>Merke ${E(r.m.nr)}: bytt <b>${E(eier(G(r)))}</b> med <b>${E(eier({navn:r.navn||G(r).navn,andel:r.andel||G(r).andel}))}</b></span></label></li>`).join('')}</ul><button type="button" class="kn lys" id="nhent" disabled>Bytt de avkryssede</button></details>`:'')+(nye.length?angre:'');
+ paaAngre();if(ulik.length){const kryss=()=>ulik.filter((_,i)=>R.querySelector(`[data-i="${i}"]`).checked);R.querySelector('ul').onchange=()=>$('nhent').disabled=!kryss().length;
+  $('nhent').onclick=()=>{const l=kryss();if(!l.length||!legg(l,true))return;R.innerHTML=`<p><b>Byttet på ${flert(l.length,'merke','merker')}.</b></p>${angre}`;paaAngre()}}}
 const synlig=m=>!m.borte||har(m.id);
 const iFav=m=>!st.fav||(st.l?!!liste()?.m.includes(m.id):!!navn[m.id]?.fav);
 const hode=m=>navn[m.id]?.andel?`<span class="hd"><b>${E(navn[m.id].andel)}</b><small>Merke ${E(m.nr)}</small></span>`:`<span class="hd"><b>Merke ${E(m.nr)}</b>${lok?'<small class="lgg" data-na>Legg til siidaandel</small>':''}</span>`;
